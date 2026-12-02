@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Linux Cuenca // Módulo 1</title>
+<style>
+:root {
+	--bg: #071418;
+	--panel: #0c2026;
+	--border: #184e42;
+	--accent: #39ff9e;
+	--cyan: #38d9ff;
+	--text: #e6fff4;
+	--muted: #8ab8a8;
+}
+* { box-sizing: border-box; font-family: "Courier New", monospace; }
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	padding: 20px;
+	line-height: 1.5;
+}
+.container { max-width: 860px; margin: 0 auto; }
+.card {
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 18px;
+	margin-bottom: 16px;
+}
+h1, h2, h3 { margin-top: 0; color: var(--accent); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+input, select, button {
+	background: #061013;
+	color: var(--text);
+	border: 1px solid var(--accent);
+	border-radius: 6px;
+	padding: 10px 12px;
+	font-size: 14px;
+}
+button {
+	background: var(--accent);
+	color: #04130d;
+	font-weight: bold;
+	cursor: pointer;
+}
+button.secondary {
+	background: transparent;
+	color: var(--cyan);
+	border-color: var(--cyan);
+}
+.stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 10px;
+	margin-top: 12px;
+}
+.stat-box {
+	background: #061013;
+	border: 1px solid #163c38;
+	border-radius: 8px;
+	padding: 10px;
+}
+.actividad {
+	border-top: 1px solid #153835;
+	padding-top: 14px;
+	margin-top: 14px;
+}
+pre {
+	background: #040c0f;
+	border: 1px solid #163c38;
+	padding: 12px;
+	border-radius: 6px;
+	overflow-x: auto;
+	color: #b7ffdc;
+}
+.msg-ok { color: var(--accent); font-weight: bold; }
+.msg-err { color: #ff6b6b; font-weight: bold; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<h1>LINUX CUENCA // PORTAL DE MÓDULOS</h1>
+<p>Ingresa tu <strong>ID de integrante</strong> para generar tu reto personalizado del <strong>Módulo 1</strong> y sumar puntos.</p>
+<div class="row">
+<input id="memberIdInput" type="text" placeholder="Ej: LC-001" />
+<button id="loginBtn">ACCEDER</button>
+</div>
+<p id="loginStatus"></p>
+</div>
+
+<div id="portalSection" class="hidden">
+<div class="card">
+<h2 id="welcomeTitle">Bienvenido</h2>
+<div class="stats">
+<div class="stat-box">ID: <strong id="statId">-</strong></div>
+<div class="stat-box">Puntos: <strong id="statPoints">0</strong></div>
+<div class="stat-box">Rango: <strong id="statRank">Init / Novato</strong></div>
+<div class="stat-box">Archivo asignado: <strong id="statFile">-</strong></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Módulo 1: Primeros pasos y terminal en Linux</h2>
+<p>Descarga o revisa tu archivo personalizado generado con tu ID para resolver las actividades.</p>
+<div class="row">
+<button id="downloadFileBtn" class="secondary">DESCARGAR ARCHIVO PERSONALIZADO</button>
+<button id="togglePreviewBtn" class="secondary">VER / OCULTAR CONTENIDO</button>
+</div>
+<pre id="filePreview" class="hidden"></pre>
+
+<div class="actividad">
+<h3>Actividad 1 (+25 pts): Último mensaje de tu archivo</h3>
+<p>Abre tu archivo asignado y escribe exactamente el <strong>último mensaje</strong> que aparece al final.</p>
+<div class="row">
+<input id="ans1" type="text" placeholder="Escribe el último mensaje" />
+<button onclick="checkAct1()">VERIFICAR ACT. 1</button>
+</div>
+<p id="fb1"></p>
+</div>
+
+<div class="actividad">
+<h3>Actividad 2 (+25 pts): Comando para ver las últimas líneas</h3>
+<p>¿Qué comando básico de Linux muestra las últimas líneas de un archivo de texto en la terminal?</p>
+<div class="row">
+<input id="ans2" type="text" placeholder="Ej: tail" />
+<button onclick="checkAct2()">VERIFICAR ACT. 2</button>
+</div>
+<p id="fb2"></p>
+</div>
+
+<div class="actividad">
+<h3>Actividad 3 (+25 pts): Clave oculta en tu archivo</h3>
+<p>Busca dentro de tu archivo personalizado la línea que dice <code>CLAVE_MOD1:</code> e ingresa solo el código que aparece después.</p>
+<div class="row">
+<input id="ans3" type="text" placeholder="Ej: CUENCA-77" />
+<button onclick="checkAct3()">VERIFICAR ACT. 3</button>
+</div>
+<p id="fb3"></p>
+</div>
+
+<div class="actividad">
+<h3>Actividad 4 (+25 pts): Comando para saber tu carpeta actual</h3>
+<p>¿Qué comando imprime en pantalla la ruta del directorio actual donde estás parado?</p>
+<div class="row">
+<input id="ans4" type="text" placeholder="Ej: pwd" />
+<button onclick="checkAct4()">VERIFICAR ACT. 4</button>
+</div>
+<p id="fb4"></p>
+</div>
+</div>
+
+<div class="card">
+<h2>Votación: Orden de los 3 proyectos del club</h2>
+<p>Elige cuál proyecto quieres hacer <strong>1.º</strong>, <strong>2.º</strong> y <strong>3.º</strong>.</p>
+<div class="row">
+<label>1.º:
+<select id="proj1">
+<option value="Bot/Script del club">Bot/Script del club</option>
+<option value="Monitor/Panel del sistema">Monitor/Panel del sistema</option>
+<option value="Kit de automatización">Kit de automatización</option>
+</select>
+</label>
+<label>2.º:
+<select id="proj2">
+<option value="Monitor/Panel del sistema">Monitor/Panel del sistema</option>
+<option value="Bot/Script del club">Bot/Script del club</option>
+<option value="Kit de automatización">Kit de automatización</option>
+</select>
+</label>
+<label>3.º:
+<select id="proj3">
+<option value="Kit de automatización">Kit de automatización</option>
+<option value="Bot/Script del club">Bot/Script del club</option>
+<option value="Monitor/Panel del sistema">Monitor/Panel del sistema</option>
+</select>
+</label>
+<button onclick="saveVote()">GUARDAR VOTO</button>
+</div>
+<p id="voteStatus"></p>
+</div>
+</div>
+</div>
+
+<script>
+const MENSAJES_FINALES = [
+	"El pingüino ya despertó en Cuenca",
+"La terminal es tu mejor aliada",
+"Aprender Linux paso a paso sí funciona",
+"Menos clics y más curiosidad",
+"Root de mente abierta en Linux Cuenca"
+];
+
+let currentId = "";
+let currentChallenge = null;
+
+function hashString(str) {
+	let h = 2166136261;
+	for (let i = 0; i < str.length; i++) {
+		h ^= str.charCodeAt(i);
+		h = Math.imul(h, 16777619);
+	}
+	return h >>> 0;
+}
+
+function buildChallenge(id) {
+	const seed = hashString(id.toUpperCase());
+	const codeNum = 100 + (seed % 900);
+	const clave = `LC-${codeNum}`;
+	const lastMsg = MENSAJES_FINALES[seed % MENSAJES_FINALES.length];
+	const fileName = `notas_${id.replace(/[^a-zA-Z0-9_-]/g, "_")}.txt`;
+	const content = [
+		`# ARCHIVO DE NOTAS - LINUX CUENCA`,
+		`INTEGRANTE: ${id}`,
+		`MODULO: 1 - FUNDAMENTOS`,
+		`CLAVE_MOD1: ${clave}`,
+		`ULTIMO_MENSAJE: ${lastMsg}`
+	].join("\n");
+	return { fileName, content, clave, lastMsg };
+}
+
+function getRank(pts) {
+	if (pts >= 100) return "Shell Explorer";
+	if (pts >= 50) return "Aprendiz de Terminal";
+	return "Init / Novato";
+}
+
+function getState(id) {
+	const raw = localStorage.getItem("lc_state_" + id);
+	if (raw) return JSON.parse(raw);
+	return { points: 0, completed: {} };
+}
+
+function saveState(id, state) {
+	localStorage.setItem("lc_state_" + id, JSON.stringify(state));
+	renderStats();
+}
+
+function renderStats() {
+	const st = getState(currentId);
+	document.getElementById("statId").textContent = currentId;
+	document.getElementById("statPoints").textContent = st.points;
+	document.getElementById("statRank").textContent = getRank(st.points);
+	document.getElementById("statFile").textContent = currentChallenge.fileName;
+}
+
+function awardOnce(actKey, pts, fbId, okText, errText, isCorrect) {
+	const fb = document.getElementById(fbId);
+	if (!isCorrect) {
+		fb.className = "msg-err";
+		fb.textContent = errText;
+		return;
+	}
+	const st = getState(currentId);
+	if (!st.completed[actKey]) {
+		st.completed[actKey] = true;
+		st.points += pts;
+		saveState(currentId, st);
+		fb.className = "msg-ok";
+		fb.textContent = `${okText} (+${pts} pts)`;
+	} else {
+		fb.className = "msg-ok";
+		fb.textContent = "Esta actividad ya fue completada anteriormente.";
+	}
+}
+
+document.getElementById("loginBtn").addEventListener("click", () => {
+	const val = document.getElementById("memberIdInput").value.trim();
+	const status = document.getElementById("loginStatus");
+	if (!val) {
+		status.className = "msg-err";
+		status.textContent = "Escribe un ID válido para continuar.";
+		return;
+	}
+	currentId = val.toUpperCase();
+	currentChallenge = buildChallenge(currentId);
+	document.getElementById("welcomeTitle").textContent = `Integrante: ${currentId}`;
+	document.getElementById("filePreview").textContent = currentChallenge.content;
+	document.getElementById("portalSection").classList.remove("hidden");
+	status.className = "msg-ok";
+	status.textContent = `Acceso concedido para ${currentId}.`;
+	renderStats();
+});
+
+document.getElementById("downloadFileBtn").addEventListener("click", () => {
+	if (!currentChallenge) return;
+	const blob = new Blob([currentChallenge.content], { type: "text/plain;charset=utf-8" });
+	const url = URL.createObjectURL(blob);
+	const a = document.createElement("a");
+	a.href = url;
+	a.download = currentChallenge.fileName;
+	a.click();
+	URL.revokeObjectURL(url);
+});
+
+document.getElementById("togglePreviewBtn").addEventListener("click", () => {
+	document.getElementById("filePreview").classList.toggle("hidden");
+});
+
+function checkAct1() {
+	const val = document.getElementById("ans1").value.trim().toLowerCase();
+	const target = currentChallenge.lastMsg.toLowerCase();
+	awardOnce("act1", 25, "fb1", "¡Correcto! Coincide con el último mensaje de tu archivo.", "Revisa la última línea de tu archivo personalizado.", val === target);
+}
+
+function checkAct2() {
+	const val = document.getElementById("ans2").value.trim().toLowerCase();
+	const ok = val === "tail" || val.startsWith("tail ");
+	awardOnce("act2", 25, "fb2", "¡Correcto! `tail` muestra las últimas líneas de un archivo.", "Pista: es un comando corto en inglés que significa 'cola'.", ok);
+}
+
+function checkAct3() {
+	const val = document.getElementById("ans3").value.trim().toUpperCase();
+	awardOnce("act3", 25, "fb3", "¡Correcto! Validaste la clave de tu archivo.", "Busca la línea CLAVE_MOD1: dentro de tu archivo.", val === currentChallenge.clave.toUpperCase());
+}
+
+function checkAct4() {
+	const val = document.getElementById("ans4").value.trim().toLowerCase();
+	awardOnce("act4", 25, "fb4", "¡Correcto! `pwd` muestra el directorio de trabajo actual.", "Pista: tres letras que significan 'print working directory'.", val === "pwd");
+}
+
+function saveVote() {
+	const p1 = document.getElementById("proj1").value;
+	const p2 = document.getElementById("proj2").value;
+	const p3 = document.getElementById("proj3").value;
+	const voteStatus = document.getElementById("voteStatus");
+	if (p1 === p2 || p1 === p3 || p2 === p3) {
+		voteStatus.className = "msg-err";
+		voteStatus.textContent = "Elige 3 proyectos distintos para el 1.º, 2.º y 3.º lugar.";
+		return;
+	}
+	localStorage.setItem("lc_vote_" + currentId, JSON.stringify({ p1, p2, p3 }));
+	voteStatus.className = "msg-ok";
+	voteStatus.textContent = `Voto registrado: 1.º ${p1} | 2.º ${p2} | 3.º ${p3}`;
+}
+</script>
+</body>
+</html>
