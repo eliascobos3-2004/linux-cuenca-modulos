@@ -201,7 +201,7 @@
       <p class="sub">Módulo 1 · Retos por ID · Ranking sincronizado con Google Sheets</p>
     </div>
     <div class="row">
-      <a class="btn-link secondary" href="./recursos/" target="_blank" rel="noopener">RECURSOS DEL MÓDULO</a>
+      <a class="btn-link secondary" href="./recursos/">RECURSOS DEL MÓDULO</a>
       <button id="refreshSheetsBtn" class="secondary">ACTUALIZAR RANKING</button>
       <input id="adminPassInput" type="password" placeholder="Clave admin" />
       <button id="toggleAdminBtn" class="warn">PANEL ADMIN</button>
@@ -212,7 +212,7 @@
     <!-- COLUMNA IZQUIERDA: RANKING -->
     <aside class="card">
       <h2>RANKING DEL CLUB</h2>
-      <p class="sub" id="syncStatusText">Integrantes registrados · Modo local listo</p>
+      <p class="sub" id="syncStatusText">Conectando con Google Sheets...</p>
       <ul id="sidebarRanking" class="rank-list"></ul>
     </aside>
 
@@ -290,7 +290,6 @@
   </div>
 
   <script>
-    // Pega aquí la URL de tu Web App de Google Apps Script cuando la publiques:
     const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzeh1ZUJfgt4BJ_-yHdccUypoZduVpoK0JgK5lmD6uYsM87SGlcrjFJuzcPT0atyUTf/exec";
     const ADMIN_PASS = "admincuenca";
     const STORAGE_KEY = "linux_cuenca_members_v2";
@@ -402,7 +401,7 @@
     async function fetchRankingFromSheet() {
       const statusEl = document.getElementById("syncStatusText");
       if (!SHEETS_WEBAPP_URL) {
-        statusEl.textContent = "5 integrantes base · Configura URL de Sheets para sincronizar";
+        statusEl.textContent = "5 integrantes base · Sin URL de Sheets";
         return;
       }
       try {
@@ -433,7 +432,7 @@
           statusEl.textContent = "Ranking actualizado desde Google Sheets";
         }
       } catch {
-        statusEl.textContent = "No se pudo leer Sheets; mostrando datos locales";
+        statusEl.textContent = "Mostrando datos locales (verifica permisos Web App)";
       }
     }
 
