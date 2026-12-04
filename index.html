@@ -1,725 +1,855 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linux Cuenca // Módulo 1 y Ranking</title>
-  <style>
-    :root {
-      --bg: #071418;
-      --panel: #0c2026;
-      --panel-2: #08181d;
-      --border: #184e42;
-      --accent: #39ff9e;
-      --cyan: #38d9ff;
-      --gold: #ffd166;
-      --silver: #cbd5e1;
-      --bronze: #f4a261;
-      --text: #e6fff4;
-      --muted: #8ab8a8;
-    }
-    * { box-sizing: border-box; font-family: "Courier New", monospace; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-      line-height: 1.45;
-    }
-    .topbar {
-      max-width: 1200px;
-      margin: 0 auto 16px auto;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-    }
-    h1, h2, h3 { margin: 0 0 8px 0; color: var(--accent); }
-    .sub { color: var(--muted); font-size: 13px; margin: 0; }
-    .layout {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 315px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 880px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    input, button, a.btn-link {
-      background: #061013;
-      color: var(--text);
-      border: 1px solid var(--accent);
-      border-radius: 6px;
-      padding: 9px 11px;
-      font-size: 13px;
-      text-decoration: none;
-    }
-    button {
-      background: var(--accent);
-      color: #04130d;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:hover, a.btn-link:hover { filter: brightness(1.06); }
-    button.secondary, a.btn-link.secondary {
-      background: transparent;
-      color: var(--cyan);
-      border-color: var(--cyan);
-    }
-    button.warn {
-      background: transparent;
-      color: var(--gold);
-      border-color: var(--gold);
-    }
-    .rank-list {
-      list-style: none;
-      padding: 0;
-      margin: 10px 0 0 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .rank-item {
-      background: var(--panel-2);
-      border: 1px solid #163c38;
-      border-radius: 8px;
-      padding: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .rank-item.active-user {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(57, 255, 158, 0.25);
-    }
-    .pos {
-      font-weight: bold;
-      min-width: 28px;
-      color: var(--cyan);
-    }
-    .pos-1 { color: var(--gold); }
-    .pos-2 { color: var(--silver); }
-    .pos-3 { color: var(--bronze); }
-    .rank-name { font-weight: bold; font-size: 14px; }
-    .rank-meta { font-size: 11px; color: var(--muted); }
-    .rank-pts { text-align: right; font-weight: bold; color: var(--accent); font-size: 14px; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-    .stat-box {
-      background: var(--panel-2);
-      border: 1px solid #163c38;
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 13px;
-    }
-    .step-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin: 10px 0 14px 0;
-    }
-    .pill {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid #1e5449;
-      background: var(--panel-2);
-      color: var(--muted);
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .pill.current {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      font-weight: bold;
-    }
-    .pill.done {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    pre {
-      background: #040c0f;
-      border: 1px solid #163c38;
-      padding: 12px;
-      border-radius: 6px;
-      overflow-x: auto;
-      color: #b7ffdc;
-      font-size: 12px;
-    }
-    .msg-ok { color: var(--accent); font-weight: bold; margin-top: 8px; }
-    .msg-err { color: #ff6b6b; font-weight: bold; margin-top: 8px; }
-    .hidden { display: none; }
-    .podium {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-    .podium-card {
-      background: var(--panel-2);
-      border: 1px solid #1c4c43;
-      border-radius: 8px;
-      padding: 12px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 13px;
-    }
-    th, td {
-      border: 1px solid #18423c;
-      padding: 8px;
-      text-align: left;
-    }
-    th { background: #09242b; color: var(--cyan); }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Linux Cuenca // Portal de Aprendizaje</title>
+<style>
+:root {
+	--bg: #071418;
+	--panel: #0c2026;
+	--panel-2: #08181d;
+	--border: #184e42;
+	--accent: #39ff9e;
+	--cyan: #38d9ff;
+	--gold: #ffd166;
+	--silver: #cbd5e1;
+	--bronze: #f4a261;
+	--text: #e6fff4;
+	--muted: #8ab8a8;
+}
+* { box-sizing: border-box; font-family: "Courier New", monospace; }
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	padding: 16px;
+	line-height: 1.5;
+}
+.container { max-width: 1060px; margin: 0 auto; }
+.topbar {
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 14px 18px;
+	margin-bottom: 14px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: space-between;
+	align-items: center;
+}
+h1, h2, h3 { margin: 0 0 8px 0; color: var(--accent); }
+.sub { color: var(--muted); font-size: 13px; margin: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input, textarea, button {
+	background: #061013;
+	color: var(--text);
+	border: 1px solid var(--accent);
+	border-radius: 6px;
+	padding: 9px 12px;
+	font-size: 13px;
+}
+textarea { width: 100%; min-height: 130px; resize: vertical; }
+button {
+	background: var(--accent);
+	color: #04130d;
+	font-weight: bold;
+	cursor: pointer;
+}
+button:hover { filter: brightness(1.06); }
+button.secondary {
+	background: transparent;
+	color: var(--cyan);
+	border-color: var(--cyan);
+}
+button.warn {
+	background: transparent;
+	color: var(--gold);
+	border-color: var(--gold);
+}
+.card {
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 18px;
+	margin-bottom: 14px;
+}
+.user-banner {
+	background: var(--panel);
+	border: 1px solid var(--accent);
+	border-radius: 10px;
+	padding: 14px 18px;
+	margin-bottom: 14px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: space-between;
+	align-items: center;
+}
+.nav-tabs {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-bottom: 14px;
+}
+.tab-btn {
+	background: var(--panel);
+	color: var(--muted);
+	border: 1px solid #1b4f44;
+	padding: 10px 16px;
+	border-radius: 8px;
+	font-size: 13px;
+}
+.tab-btn.active {
+	background: #10323a;
+	color: var(--cyan);
+	border-color: var(--cyan);
+}
+.stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 10px;
+	margin: 12px 0;
+}
+.stat-box {
+	background: var(--panel-2);
+	border: 1px solid #163c38;
+	border-radius: 8px;
+	padding: 10px;
+	font-size: 13px;
+}
+.step-pills {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+	margin: 10px 0 14px 0;
+}
+.pill {
+	padding: 6px 10px;
+	border-radius: 999px;
+	border: 1px solid #1e5449;
+	background: var(--panel-2);
+	color: var(--muted);
+	font-size: 12px;
+	cursor: pointer;
+}
+.pill.current {
+	border-color: var(--cyan);
+	color: var(--cyan);
+	font-weight: bold;
+}
+.pill.done {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+pre {
+	background: #040c0f;
+	border: 1px solid #163c38;
+	border-radius: 6px;
+	padding: 12px;
+	overflow-x: auto;
+	color: #b7ffdc;
+	font-size: 12px;
+}
+.rank-list {
+	list-style: none;
+	padding: 0;
+	margin: 10px 0 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.rank-item {
+	background: var(--panel-2);
+	border: 1px solid #163c38;
+	border-radius: 8px;
+	padding: 12px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+}
+.rank-item.active-user {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 1px rgba(57, 255, 158, 0.25);
+}
+.pos { font-weight: bold; min-width: 34px; color: var(--cyan); }
+.pos-1 { color: var(--gold); }
+.pos-2 { color: var(--silver); }
+.pos-3 { color: var(--bronze); }
+.cmd-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 12px;
+	margin-top: 10px;
+}
+.cmd-box {
+	background: var(--panel-2);
+	border: 1px solid #163c38;
+	border-radius: 8px;
+	padding: 12px;
+}
+.cmd-code {
+	color: var(--cyan);
+	font-weight: bold;
+	display: block;
+	margin-bottom: 6px;
+}
+.podium {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 10px;
+	margin: 12px 0;
+}
+.podium-card {
+	background: var(--panel-2);
+	border: 1px solid #1c4c43;
+	border-radius: 8px;
+	padding: 12px;
+}
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 10px;
+	font-size: 13px;
+}
+th, td {
+	border: 1px solid #18423c;
+	padding: 8px;
+	text-align: left;
+}
+th { background: #09242b; color: var(--cyan); }
+.msg-ok { color: var(--accent); font-weight: bold; margin-top: 8px; }
+.msg-err { color: #ff6b6b; font-weight: bold; margin-top: 8px; }
+.hidden { display: none; }
+code { color: var(--cyan); }
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <h1>LINUX CUENCA // TERMINAL DE MÓDULOS</h1>
-      <p class="sub">Módulo 1 · Retos por ID · Ranking sincronizado con Google Sheets</p>
-    </div>
-    <div class="row">
-      <a class="btn-link secondary" href="./recursos/">RECURSOS DEL MÓDULO</a>
-      <button id="refreshSheetsBtn" class="secondary">ACTUALIZAR RANKING</button>
-      <input id="adminPassInput" type="password" placeholder="Clave admin" />
-      <button id="toggleAdminBtn" class="warn">PANEL ADMIN</button>
-    </div>
-  </header>
+<div class="container">
+<header class="topbar">
+<div>
+<h1>LINUX CUENCA // PORTAL DE APRENDIZAJE</h1>
+<p class="sub">Acceso por Código + Nombre · Módulos · Ranking · Notas · Comandos</p>
+</div>
+<div class="row">
+<input id="adminPassInput" type="password" placeholder="Clave admin" />
+<button id="toggleAdminBtn" class="warn">PANEL ADMIN</button>
+</div>
+</header>
 
-  <div class="layout">
-    <!-- COLUMNA IZQUIERDA: RANKING -->
-    <aside class="card">
-      <h2>RANKING DEL CLUB</h2>
-      <p class="sub" id="syncStatusText">Conectando con Google Sheets...</p>
-      <ul id="sidebarRanking" class="rank-list"></ul>
-    </aside>
+<!-- PANEL DE ADMINISTRADOR -->
+<section id="adminPanel" class="card hidden" style="border-color: var(--gold);">
+<h2 style="color: var(--gold);">PANEL DE ADMINISTRADOR — PODIO Y RANKING COMPLETO</h2>
+<p class="sub">Revisa el 1.º, 2.º y 3.º lugar y el estado de todos los integrantes.</p>
+<div id="podiumGrid" class="podium"></div>
+<div style="overflow-x:auto;">
+<table>
+<thead>
+<tr>
+<th>Pos.</th>
+<th>Código</th>
+<th>Nombre</th>
+<th>Puntos</th>
+<th>Rango</th>
+<th>Actividades</th>
+</tr>
+</thead>
+<tbody id="adminTableBody"></tbody>
+</table>
+</div>
+<div class="row" style="margin-top:12px;">
+<button id="refreshFromAdminBtn" class="secondary">SINCRONIZAR SHEETS</button>
+<button id="exportJsonBtn" class="secondary">EXPORTAR JSON</button>
+<button id="resetAllBtn" class="warn">RESTAURAR 5 INTEGRANTES</button>
+</div>
+</section>
 
-    <!-- COLUMNA DERECHA: ACCESO, ACTIVIDADES UNA POR UNA Y ADMIN -->
-    <main>
-      <!-- PANEL DE ADMINISTRADOR -->
-      <section id="adminPanel" class="card hidden" style="border-color: var(--gold);">
-        <h2 style="color: var(--gold);">PANEL DE ADMINISTRADOR — PODIO Y RANKING COMPLETO</h2>
-        <p class="sub">Vista general de posiciones (1.º, 2.º y 3.º lugar) y puntaje completo.</p>
+<!-- PORTAL DE ENTRADA (CÓDIGO + NOMBRE) -->
+<section id="entryGate" class="card">
+<h2>Entrada al Portal de Integrantes</h2>
+<p class="sub">Ingresa tu <strong>código</strong> (ej. <code>LC-001</code> a <code>LC-005</code>) y tu <strong>nombre</strong> para abrir tus secciones.</p>
+<div class="row" style="margin-top:12px;">
+<input id="entryCodeInput" type="text" placeholder="Código (Ej: LC-003)" />
+<input id="entryNameInput" type="text" placeholder="Tu nombre (Ej: Elias Cobos)" style="min-width:220px;" />
+<button id="enterPortalBtn">INGRESAR AL PORTAL</button>
+</div>
+<p id="entryStatus"></p>
+<p class="sub" style="margin-top:8px;">Integrantes iniciales: <code>LC-001</code> Seth Caicedo · <code>LC-002</code> Victor Mendoza · <code>LC-003</code> Elias Cobos · <code>LC-004</code> Paulo Pando · <code>LC-005</code> Samuel Patiño</p>
+</section>
 
-        <div id="podiumGrid" class="podium"></div>
+<!-- ESPACIO PRINCIPAL TRAS INGRESAR -->
+<div id="workspace" class="hidden">
+<div class="user-banner">
+<div>
+<strong id="bannerTitle" style="font-size:15px; color:var(--accent);">Integrante</strong>
+<div class="sub" id="bannerMeta">Código: - · Rango: - · Sincronización: -</div>
+</div>
+<div class="row">
+<strong id="bannerPoints" style="color:var(--cyan); font-size:15px;">0 pts</strong>
+<button id="logoutBtn" class="secondary">CAMBIAR INTEGRANTE</button>
+</div>
+</div>
 
-        <h3>Ranking completo de integrantes</h3>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Pos.</th>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Puntos</th>
-                <th>Rango</th>
-                <th>Actividades</th>
-              </tr>
-            </thead>
-            <tbody id="adminTableBody"></tbody>
-          </table>
-        </div>
+<nav class="nav-tabs" aria-label="Secciones del portal">
+<button class="tab-btn active" data-tab="modulo">Módulo</button>
+<button class="tab-btn" data-tab="ranking">Ranking</button>
+<button class="tab-btn" data-tab="notas">Notas</button>
+<button class="tab-btn" data-tab="comandos">Comandos</button>
+</nav>
 
-        <div class="row" style="margin-top:12px;">
-          <button id="exportJsonBtn" class="secondary">EXPORTAR DATOS (JSON)</button>
-          <button id="resetAllBtn" class="warn">RESTAURAR 5 INTEGRANTES</button>
-        </div>
-      </section>
+<!-- SECCIÓN 1: MÓDULO -->
+<section id="tab-modulo" class="card">
+<h2>Módulo 1: Fundamentos y Terminal</h2>
+<p class="sub">Responde las actividades una por una usando tu archivo personalizado en la pestaña <strong>Notas</strong> y los comandos de <strong>Comandos</strong>.</p>
 
-      <!-- LOGIN POR ID -->
-      <section class="card">
-        <h2>Acceso por ID de integrante</h2>
-        <p class="sub">Ingresa tu ID asignado (ej. <code>LC-001</code> a <code>LC-005</code>).</p>
-        <div class="row" style="margin-top:10px;">
-          <input id="memberIdInput" type="text" placeholder="ID (Ej: LC-003)" />
-          <input id="memberNameInput" type="text" placeholder="Nombre (opcional si ya figura)" />
-          <button id="loginBtn">ENTRAR AL MÓDULO 1</button>
-        </div>
-        <p id="loginStatus"></p>
-      </section>
+<div id="stepPills" class="step-pills"></div>
+<div id="questionBox" class="card" style="background:var(--panel-2); margin-bottom:12px;"></div>
 
-      <!-- PORTAL DE ACTIVIDADES (UNA POR UNA) -->
-      <section id="portalSection" class="card hidden">
-        <h2 id="welcomeTitle">Integrante</h2>
-        <div class="stats">
-          <div class="stat-box">ID: <strong id="statId">-</strong></div>
-          <div class="stat-box">Puntos: <strong id="statPoints">0</strong></div>
-          <div class="stat-box">Rango: <strong id="statRank">Init / Novato</strong></div>
-          <div class="stat-box">Archivo: <strong id="statFile">-</strong></div>
-        </div>
+<div class="row">
+<button id="prevQBtn" class="secondary">← ANTERIOR</button>
+<button id="nextQBtn" class="secondary">SIGUIENTE →</button>
+</div>
+</section>
 
-        <div class="row" style="margin-bottom:8px;">
-          <button id="downloadFileBtn" class="secondary">DESCARGAR ARCHIVO PERSONALIZADO</button>
-          <button id="togglePreviewBtn" class="secondary">VER / OCULTAR ARCHIVO</button>
-        </div>
-        <pre id="filePreview" class="hidden"></pre>
+<!-- SECCIÓN 2: RANKING -->
+<section id="tab-ranking" class="card hidden">
+<div class="row" style="justify-content:space-between; margin-bottom:6px;">
+<div>
+<h2>Ranking del Club</h2>
+<p class="sub" id="rankingSyncNote">Posiciones ordenadas por puntaje acumulado</p>
+</div>
+<button id="refreshRankingBtn" class="secondary">ACTUALIZAR RANKING</button>
+</div>
+<ul id="rankingFullList" class="rank-list"></ul>
+</section>
 
-        <h3 style="margin-top:14px;">Módulo 1: Fundamentos y terminal (Pregunta por pregunta)</h3>
-        <div id="stepPills" class="step-pills"></div>
+<!-- SECCIÓN 3: NOTAS -->
+<section id="tab-notas" class="card hidden">
+<h2>Notas del Reto y Apuntes Personales</h2>
+<p class="sub">Aquí tienes el archivo asignado a tu código para resolver los retos del módulo y tu bloc de notas personal.</p>
 
-        <div id="questionBox" class="card" style="background: var(--panel-2); margin-bottom:12px;"></div>
+<h3 style="margin-top:12px;">Archivo personalizado del reto (<span id="retoFileName">-</span>)</h3>
+<div class="row" style="margin-bottom:8px;">
+<button id="downloadRetoBtn" class="secondary">DESCARGAR ARCHIVO (.TXT)</button>
+<button id="copyRetoBtn" class="secondary">COPIAR CONTENIDO</button>
+</div>
+<pre id="retoContentBox"></pre>
+<p id="retoFeedback" class="sub"></p>
 
-        <div class="row">
-          <button id="prevQBtn" class="secondary">← ANTERIOR</button>
-          <button id="nextQBtn" class="secondary">SIGUIENTE →</button>
-        </div>
-      </section>
-    </main>
-  </div>
+<h3 style="margin-top:16px;">Cuaderno de apuntes personales</h3>
+<p class="sub">Escribe aquí tus notas de clase o comandos que quieras recordar (se guardan en tu navegador).</p>
+<textarea id="personalNotesArea" placeholder="Ej: pwd muestra mi ruta actual; tail -n 5 muestra las últimas líneas..."></textarea>
+<div class="row" style="margin-top:8px;">
+<button id="savePersonalNotesBtn">GUARDAR APUNTES</button>
+</div>
+<p id="notesSavedMsg" class="msg-ok"></p>
+</section>
 
-  <script>
-    const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzeh1ZUJfgt4BJ_-yHdccUypoZduVpoK0JgK5lmD6uYsM87SGlcrjFJuzcPT0atyUTf/exec";
-    const ADMIN_PASS = "admincuenca";
-    const STORAGE_KEY = "linux_cuenca_members_v2";
+<!-- SECCIÓN 4: COMANDOS -->
+<section id="tab-comandos" class="card hidden">
+<h2>Comandos Esenciales — Módulo 1</h2>
+<p class="sub">Guía rápida de las 4 clases para principiantes. Haz clic en copiar para probar en tu terminal.</p>
 
-    const INITIAL_MEMBERS = [
-      { id: "LC-001", name: "Seth Caicedo", points: 0, completed: {} },
-      { id: "LC-002", name: "Victor Mendoza", points: 0, completed: {} },
-      { id: "LC-003", name: "Elias Cobos", points: 0, completed: {} },
-      { id: "LC-004", name: "Paulo Pando", points: 0, completed: {} },
-      { id: "LC-005", name: "Samuel Patiño", points: 0, completed: {} }
-    ];
+<div class="cmd-grid" id="commandsGrid"></div>
+</section>
+</div>
+</div>
 
-    const MENSAJES_FINALES = [
-      "El pingüino ya despertó en Cuenca",
-      "La terminal es tu mejor aliada",
-      "Aprender Linux paso a paso sí funciona",
-      "Menos clics y más curiosidad",
-      "Root de mente abierta en Linux Cuenca"
-    ];
+<script>
+const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzeh1ZUJfgt4BJ_-yHdccUypoZduVpoK0JgK5lmD6uYsM87SGlcrjFJuzcPT0atyUTf/exec";
+const ADMIN_PASS = "admincuenca";
+const STORAGE_KEY = "linux_cuenca_portal_v3";
 
-    let currentId = "";
-    let currentChallenge = null;
-    let currentQIndex = 0;
+const INITIAL_MEMBERS = [
+	{ id: "LC-001", name: "Seth Caicedo", points: 0, completed: {} },
+{ id: "LC-002", name: "Victor Mendoza", points: 0, completed: {} },
+{ id: "LC-003", name: "Elias Cobos", points: 0, completed: {} },
+{ id: "LC-004", name: "Paulo Pando", points: 0, completed: {} },
+{ id: "LC-005", name: "Samuel Patiño", points: 0, completed: {} }
+];
 
-    function hashString(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return h >>> 0;
-    }
+const MENSAJES_FINALES = [
+	"El pingüino ya despertó en Cuenca",
+"La terminal es tu mejor aliada",
+"Aprender Linux paso a paso sí funciona",
+"Menos clics y más curiosidad",
+"Root de mente abierta en Linux Cuenca"
+];
 
-    function buildChallenge(id) {
-      const seed = hashString(id.toUpperCase());
-      const codeNum = 100 + (seed % 900);
-      const clave = `LC-${codeNum}`;
-      const lastMsg = MENSAJES_FINALES[seed % MENSAJES_FINALES.length];
-      const fileName = `notas_${id.replace(/[^a-zA-Z0-9_-]/g, "_")}.txt`;
-      const content = [
-        "# ARCHIVO DE NOTAS - LINUX CUENCA",
-        `INTEGRANTE: ${id}`,
-        "MODULO: 1 - FUNDAMENTOS",
-        `CLAVE_MOD1: ${clave}`,
-        `ULTIMO_MENSAJE: ${lastMsg}`
-      ].join("\n");
-      return { fileName, content, clave, lastMsg };
-    }
+const COMMANDS_LIST = [
+	{ cmd: "pwd", desc: "Muestra la ruta completa de tu carpeta actual.", example: "pwd" },
+{ cmd: "ls -la", desc: "Lista archivos y carpetas, incluyendo los ocultos.", example: "ls -la" },
+{ cmd: "cd ..", desc: "Sube un nivel de carpeta (o usa cd carpeta para entrar).", example: "cd .." },
+{ cmd: "cat archivo.txt", desc: "Muestra todo el contenido de un archivo de texto.", example: "cat notas_LC-003.txt" },
+{ cmd: "tail -n 5 archivo.txt", desc: "Muestra las últimas líneas de un archivo.", example: "tail -n 2 notas_LC-003.txt" },
+{ cmd: "head -n 5 archivo.txt", desc: "Muestra las primeras líneas de un archivo.", example: "head -n 3 notas_LC-003.txt" },
+{ cmd: "mkdir carpeta", desc: "Crea una carpeta nueva en la ubicación actual.", example: "mkdir practica_linux" },
+{ cmd: "grep -i \"texto\" archivo.txt", desc: "Busca una palabra o etiqueta dentro de un archivo.", example: "grep -i \"CLAVE_MOD1\" notas_LC-003.txt" }
+];
 
-    function getRank(pts) {
-      if (pts >= 100) return "Shell Explorer";
-      if (pts >= 50) return "Aprendiz de Terminal";
-      return "Init / Novato";
-    }
+let activeId = "";
+let activeChallenge = null;
+let activeQIndex = 0;
 
-    function seedInitialDb() {
-      const db = {};
-      const now = new Date().toISOString();
-      INITIAL_MEMBERS.forEach((m) => {
-        db[m.id] = { ...m, lastSeen: now };
-      });
-      return db;
-    }
+function hashString(str) {
+	let h = 2166136261;
+	for (let i = 0; i < str.length; i++) {
+		h ^= str.charCodeAt(i);
+		h = Math.imul(h, 16777619);
+	}
+	return h >>> 0;
+}
 
-    function loadMembers() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          const seeded = seedInitialDb();
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
-          return seeded;
-        }
-        return JSON.parse(raw);
-      } catch {
-        return seedInitialDb();
-      }
-    }
+function buildChallenge(id) {
+	const seed = hashString(id.toUpperCase());
+	const codeNum = 100 + (seed % 900);
+	const clave = `LC-${codeNum}`;
+	const lastMsg = MENSAJES_FINALES[seed % MENSAJES_FINALES.length];
+	const fileName = `notas_${id.replace(/[^a-zA-Z0-9_-]/g, "_")}.txt`;
+	const content = [
+		"# ARCHIVO DE NOTAS - LINUX CUENCA",
+		`INTEGRANTE: ${id}`,
+		"MODULO: 1 - FUNDAMENTOS",
+		`CLAVE_MOD1: ${clave}`,
+		`ULTIMO_MENSAJE: ${lastMsg}`
+	].join("\n");
+	return { fileName, content, clave, lastMsg };
+}
 
-    function saveMembers(db) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-      renderSidebarRanking();
-      if (!document.getElementById("adminPanel").classList.contains("hidden")) {
-        renderAdminPanel();
-      }
-    }
+function getRank(pts) {
+	if (pts >= 100) return "Shell Explorer";
+	if (pts >= 50) return "Aprendiz de Terminal";
+	return "Init / Novato";
+}
 
-    async function syncMemberToSheet(member) {
-      if (!SHEETS_WEBAPP_URL) return;
-      try {
-        await fetch(SHEETS_WEBAPP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            id: member.id,
-            name: member.name,
-            puntos: member.points,
-            rango: getRank(member.points),
-            completadas: Object.keys(member.completed || {}).join(","),
-            ultima_conexion: member.lastSeen || new Date().toISOString()
-          })
-        });
-        document.getElementById("syncStatusText").textContent = "Sincronizado con Google Sheets";
-      } catch {
-        document.getElementById("syncStatusText").textContent = "Guardado local (revisar conexión Sheets)";
-      }
-    }
+function seedInitialDb() {
+	const db = {};
+	const now = new Date().toISOString();
+	INITIAL_MEMBERS.forEach((m) => {
+		db[m.id] = { ...m, lastSeen: now };
+	});
+	return db;
+}
 
-    async function fetchRankingFromSheet() {
-      const statusEl = document.getElementById("syncStatusText");
-      if (!SHEETS_WEBAPP_URL) {
-        statusEl.textContent = "5 integrantes base · Sin URL de Sheets";
-        return;
-      }
-      try {
-        statusEl.textContent = "Consultando Google Sheets...";
-        const res = await fetch(SHEETS_WEBAPP_URL);
-        const json = await res.json();
-        if (json.ok && Array.isArray(json.members)) {
-          const db = loadMembers();
-          json.members.forEach((row) => {
-            const id = String(row.id || "").trim().toUpperCase();
-            if (!id) return;
-            const compObj = {};
-            String(row.completadas || "")
-              .split(",")
-              .map((s) => s.trim())
-              .filter(Boolean)
-              .forEach((k) => { compObj[k] = true; });
-            db[id] = {
-              id,
-              name: row.nombre || row.name || id,
-              points: Number(row.puntos || 0),
-              completed: compObj,
-              lastSeen: row.ultima_conexion || new Date().toISOString()
-            };
-          });
-          saveMembers(db);
-          if (currentId) renderMemberStats();
-          statusEl.textContent = "Ranking actualizado desde Google Sheets";
-        }
-      } catch {
-        statusEl.textContent = "Mostrando datos locales (verifica permisos Web App)";
-      }
-    }
+function loadMembers() {
+	try {
+		const raw = localStorage.getItem(STORAGE_KEY);
+		if (!raw) {
+			const seeded = seedInitialDb();
+			localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+			return seeded;
+		}
+		return JSON.parse(raw);
+	} catch {
+		return seedInitialDb();
+	}
+}
 
-    function ensureMember(id, customName = "") {
-      const db = loadMembers();
-      if (!db[id]) {
-        db[id] = {
-          id,
-          name: customName || id,
-          points: 0,
-          completed: {},
-          lastSeen: new Date().toISOString()
-        };
-      } else {
-        if (customName) db[id].name = customName;
-        db[id].lastSeen = new Date().toISOString();
-      }
-      saveMembers(db);
-      syncMemberToSheet(db[id]);
-      return db[id];
-    }
+function saveMembers(db) {
+	localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+	renderRankingTab();
+	if (!document.getElementById("adminPanel").classList.contains("hidden")) {
+		renderAdminPanel();
+	}
+}
 
-    function getSortedMembers() {
-      const db = loadMembers();
-      return Object.values(db).sort((a, b) => {
-        if (b.points !== a.points) return b.points - a.points;
-        return a.id.localeCompare(b.id);
-      });
-    }
+function getSortedMembers() {
+	return Object.values(loadMembers()).sort((a, b) => {
+		if (b.points !== a.points) return b.points - a.points;
+		return String(a.id).localeCompare(String(b.id));
+	});
+}
 
-    function renderSidebarRanking() {
-      const ul = document.getElementById("sidebarRanking");
-      const list = getSortedMembers();
-      ul.innerHTML = list.map((m, idx) => {
-        const pos = idx + 1;
-        const posClass = pos === 1 ? "pos-1" : pos === 2 ? "pos-2" : pos === 3 ? "pos-3" : "";
-        const activeClass = m.id === currentId ? "active-user" : "";
-        return `
-          <li class="rank-item ${activeClass}">
-            <div>
-              <div class="row" style="gap:6px;">
-                <span class="pos ${posClass}">#${pos}</span>
-                <span class="rank-name">${escapeHtml(m.name)}</span>
-              </div>
-              <div class="rank-meta">${escapeHtml(m.id)} · ${getRank(m.points)}</div>
-            </div>
-            <div class="rank-pts">${m.points} pts</div>
-          </li>
-        `;
-      }).join("");
-    }
+async function syncMemberToSheet(member) {
+	if (!SHEETS_WEBAPP_URL) return;
+	try {
+		await fetch(SHEETS_WEBAPP_URL, {
+			method: "POST",
+			mode: "no-cors",
+			headers: { "Content-Type": "text/plain;charset=utf-8" },
+			body: JSON.stringify({
+				id: member.id,
+				name: member.name,
+				puntos: member.points,
+				rango: getRank(member.points),
+								 completadas: Object.keys(member.completed || {}).join(","),
+								 ultima_conexion: member.lastSeen || new Date().toISOString()
+			})
+		});
+		document.getElementById("rankingSyncNote").textContent = "Sincronizado con Google Sheets";
+	} catch {
+		document.getElementById("rankingSyncNote").textContent = "Guardado local (revisar conexión Sheets)";
+	}
+}
 
-    function renderAdminPanel() {
-      const list = getSortedMembers();
-      const podiumGrid = document.getElementById("podiumGrid");
-      const medals = ["🥇 1.º LUGAR", "🥈 2.º LUGAR", "🥉 3.º LUGAR"];
+async function fetchRankingFromSheet() {
+	if (!SHEETS_WEBAPP_URL) return;
+	try {
+		document.getElementById("rankingSyncNote").textContent = "Actualizando desde Google Sheets...";
+		const res = await fetch(SHEETS_WEBAPP_URL);
+		const json = await res.json();
+		if (json.ok && Array.isArray(json.members)) {
+			const db = loadMembers();
+			json.members.forEach((row) => {
+				const id = String(row.id || "").trim().toUpperCase();
+				if (!id) return;
+				const compObj = {};
+				String(row.completadas || "")
+				.split(",")
+				.map((s) => s.trim())
+				.filter(Boolean)
+				.forEach((k) => { compObj[k] = true; });
+				db[id] = {
+					id,
+					name: row.nombre || row.name || id,
+					points: Number(row.puntos || 0),
+								 completed: compObj,
+								 lastSeen: row.ultima_conexion || new Date().toISOString()
+				};
+			});
+			saveMembers(db);
+			if (activeId) renderUserBanner();
+			document.getElementById("rankingSyncNote").textContent = "Ranking actualizado desde Google Sheets";
+		}
+	} catch {
+		document.getElementById("rankingSyncNote").textContent = "Mostrando datos locales";
+	}
+}
 
-      podiumGrid.innerHTML = [0, 1, 2].map((i) => {
-        const m = list[i];
-        if (!m) {
-          return `<div class="podium-card"><strong>${medals[i]}</strong><p class="sub" style="margin-top:6px;">Sin asignar aún</p></div>`;
-        }
-        return `
-          <div class="podium-card">
-            <div style="font-weight:bold; color:var(--gold);">${medals[i]}</div>
-            <div style="font-size:16px; font-weight:bold; margin-top:4px;">${escapeHtml(m.name)}</div>
-            <div class="sub">${escapeHtml(m.id)} · ${getRank(m.points)}</div>
-            <div style="margin-top:6px; color:var(--accent); font-weight:bold;">${m.points} puntos</div>
-          </div>
-        `;
-      }).join("");
+function escapeHtml(str) {
+	return String(str).replace(/[&<>"']/g, (s) => ({
+		"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+	}[s]));
+}
 
-      const tbody = document.getElementById("adminTableBody");
-      tbody.innerHTML = list.map((m, idx) => {
-        const doneCount = Object.keys(m.completed || {}).length;
-        return `
-          <tr>
-            <td><strong>#${idx + 1}</strong></td>
-            <td>${escapeHtml(m.id)}</td>
-            <td>${escapeHtml(m.name)}</td>
-            <td><strong>${m.points}</strong></td>
-            <td>${getRank(m.points)}</td>
-            <td>${doneCount}/4</td>
-          </tr>
-        `;
-      }).join("");
-    }
+function renderUserBanner() {
+	const db = loadMembers();
+	const m = db[activeId];
+	if (!m) return;
+	document.getElementById("bannerTitle").textContent = `${m.name} (${m.id})`;
+	document.getElementById("bannerMeta").textContent = `Rango: ${getRank(m.points)} · Archivo: ${activeChallenge.fileName}`;
+	document.getElementById("bannerPoints").textContent = `${m.points} pts`;
+}
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (s) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[s]));
-    }
+function getQuestions() {
+	return [
+		{
+			key: "act1",
+			title: "Pregunta 1 de 4 (+25 pts): Último mensaje de tu archivo",
+			desc: "Revisa tu archivo personalizado en la sección Notas y escribe exactamente el texto de ULTIMO_MENSAJE.",
+			placeholder: "Escribe el último mensaje",
+			hint: "Pista: mira la última línea de tu archivo en la pestaña Notas.",
+			check: (val) => val.trim().toLowerCase() === activeChallenge.lastMsg.toLowerCase(),
+			okMsg: "¡Correcto! Coincide con el último mensaje de tu archivo."
+		},
+		{
+			key: "act2",
+			title: "Pregunta 2 de 4 (+25 pts): Comando para ver las últimas líneas",
+			desc: "¿Qué comando básico de Linux muestra las últimas líneas de un archivo en la terminal?",
+			placeholder: "Ej: tail",
+			hint: "Pista: revísalo en la pestaña Comandos.",
+			check: (val) => {
+				const v = val.trim().toLowerCase();
+				return v === "tail" || v.startsWith("tail ");
+			},
+			okMsg: "¡Correcto! tail muestra las últimas líneas de un archivo."
+		},
+		{
+			key: "act3",
+			title: "Pregunta 3 de 4 (+25 pts): Clave oculta en tu archivo",
+			desc: "Busca en tu archivo de notas la línea CLAVE_MOD1: e ingresa el código asignado a tu ID.",
+			placeholder: "Ej: LC-123",
+			hint: "Pista: copia el código que aparece después de CLAVE_MOD1:.",
+			check: (val) => val.trim().toUpperCase() === activeChallenge.clave.toUpperCase(),
+			okMsg: "¡Correcto! Validaste la clave asignada a tu código."
+		},
+		{
+			key: "act4",
+			title: "Pregunta 4 de 4 (+25 pts): Comando para ver tu carpeta actual",
+			desc: "¿Qué comando imprime la ruta del directorio actual en la terminal de Linux?",
+			placeholder: "Ej: pwd",
+			hint: "Pista: son tres letras.",
+			check: (val) => val.trim().toLowerCase() === "pwd",
+			okMsg: "¡Correcto! pwd muestra tu ruta actual."
+		}
+	];
+}
 
-    function getQuestions() {
-      return [
-        {
-          key: "act1",
-          title: "Pregunta 1 de 4 (+25 pts): Último mensaje de tu archivo",
-          desc: "Abre o revisa tu archivo personalizado y escribe exactamente el último mensaje que aparece en ULTIMO_MENSAJE.",
-          placeholder: "Escribe el último mensaje",
-          hint: "Pista: revisa la última línea de tu archivo personalizado.",
-          check: (val) => val.trim().toLowerCase() === currentChallenge.lastMsg.toLowerCase(),
-          okMsg: "¡Correcto! Coincide con el último mensaje de tu archivo."
-        },
-        {
-          key: "act2",
-          title: "Pregunta 2 de 4 (+25 pts): Comando para ver las últimas líneas",
-          desc: "¿Qué comando básico de Linux muestra las últimas líneas de un archivo en la terminal?",
-          placeholder: "Ej: tail",
-          hint: "Pista: es un comando corto en inglés que significa 'cola'.",
-          check: (val) => {
-            const v = val.trim().toLowerCase();
-            return v === "tail" || v.startsWith("tail ");
-          },
-          okMsg: "¡Correcto! `tail` muestra las últimas líneas de un archivo."
-        },
-        {
-          key: "act3",
-          title: "Pregunta 3 de 4 (+25 pts): Clave oculta en tu archivo",
-          desc: "Busca en tu archivo personalizado la línea CLAVE_MOD1: e ingresa el código asignado a tu ID.",
-          placeholder: "Ej: LC-123",
-          hint: "Pista: fíjate en la línea CLAVE_MOD1: dentro de tu archivo.",
-          check: (val) => val.trim().toUpperCase() === currentChallenge.clave.toUpperCase(),
-          okMsg: "¡Correcto! Validaste la clave asignada a tu ID."
-        },
-        {
-          key: "act4",
-          title: "Pregunta 4 de 4 (+25 pts): Comando para ver tu carpeta actual",
-          desc: "¿Qué comando muestra la ruta del directorio actual en la terminal de Linux?",
-          placeholder: "Ej: pwd",
-          hint: "Pista: tres letras que significan 'print working directory'.",
-          check: (val) => val.trim().toLowerCase() === "pwd",
-          okMsg: "¡Correcto! `pwd` muestra el directorio actual."
-        }
-      ];
-    }
+function renderModuloTab() {
+	const db = loadMembers();
+	const member = db[activeId] || { completed: {} };
+	const qs = getQuestions();
+	
+	document.getElementById("stepPills").innerHTML = qs.map((q, idx) => {
+		const isCurrent = idx === activeQIndex;
+		const isDone = !!(member.completed && member.completed[q.key]);
+		const cls = ["pill", isCurrent ? "current" : "", isDone ? "done" : ""].filter(Boolean).join(" ");
+		return `<span class="${cls}" onclick="goQuestion(${idx})">Pregunta ${idx + 1}${isDone ? " ✓" : ""}</span>`;
+	}).join("");
+	
+	const q = qs[activeQIndex];
+	const alreadyDone = !!(member.completed && member.completed[q.key]);
+	
+	document.getElementById("questionBox").innerHTML = `
+	<h3>${escapeHtml(q.title)}</h3>
+	<p>${escapeHtml(q.desc)}</p>
+	<div class="row">
+	<input id="qAnswerInput" type="text" placeholder="${escapeHtml(q.placeholder)}" style="min-width:240px;" />
+	<button id="qCheckBtn">VERIFICAR RESPUESTA</button>
+	</div>
+	<p id="qFeedback" class="${alreadyDone ? "msg-ok" : "sub"}" style="margin-top:8px;">
+	${alreadyDone ? "Ya completaste esta pregunta." : escapeHtml(q.hint)}
+	</p>
+	`;
+	
+	document.getElementById("qCheckBtn").addEventListener("click", () => {
+		const ans = document.getElementById("qAnswerInput").value;
+		const fb = document.getElementById("qFeedback");
+		if (!q.check(ans)) {
+			fb.className = "msg-err";
+			fb.textContent = "Aún no coincide. " + q.hint;
+			return;
+		}
+		const freshDb = loadMembers();
+		const m = freshDb[activeId];
+		if (!m.completed[q.key]) {
+			m.completed[q.key] = true;
+			m.points += 25;
+			m.lastSeen = new Date().toISOString();
+			saveMembers(freshDb);
+			syncMemberToSheet(m);
+			renderUserBanner();
+			renderModuloTab();
+			document.getElementById("qFeedback").className = "msg-ok";
+			document.getElementById("qFeedback").textContent = `${q.okMsg} (+25 pts)`;
+		} else {
+			fb.className = "msg-ok";
+			fb.textContent = "Esta pregunta ya estaba completada.";
+		}
+	});
+}
 
-    function renderQuestionView() {
-      const db = loadMembers();
-      const member = db[currentId] || { completed: {} };
-      const qs = getQuestions();
+function goQuestion(idx) {
+	const total = getQuestions().length;
+	activeQIndex = Math.max(0, Math.min(total - 1, idx));
+	renderModuloTab();
+}
 
-      document.getElementById("stepPills").innerHTML = qs.map((q, idx) => {
-        const isCurrent = idx === currentQIndex;
-        const isDone = !!(member.completed && member.completed[q.key]);
-        const cls = ["pill", isCurrent ? "current" : "", isDone ? "done" : ""].filter(Boolean).join(" ");
-        return `<span class="${cls}" onclick="goQuestion(${idx})">Pregunta ${idx + 1}${isDone ? " ✓" : ""}</span>`;
-      }).join("");
+function renderRankingTab() {
+	const ul = document.getElementById("rankingFullList");
+	const list = getSortedMembers();
+	ul.innerHTML = list.map((m, idx) => {
+		const pos = idx + 1;
+		const posClass = pos === 1 ? "pos-1" : pos === 2 ? "pos-2" : pos === 3 ? "pos-3" : "";
+		const activeClass = m.id === activeId ? "active-user" : "";
+		return `
+		<li class="rank-item ${activeClass}">
+		<div class="row" style="gap:10px;">
+		<span class="pos ${posClass}">#${pos}</span>
+		<div>
+		<div style="font-weight:bold;">${escapeHtml(m.name)}</div>
+		<div class="sub">${escapeHtml(m.id)} · ${getRank(m.points)}</div>
+		</div>
+		</div>
+		<strong style="color:var(--accent);">${m.points} pts</strong>
+		</li>
+		`;
+	}).join("");
+}
 
-      const q = qs[currentQIndex];
-      const alreadyDone = !!(member.completed && member.completed[q.key]);
+function renderNotasTab() {
+	document.getElementById("retoFileName").textContent = activeChallenge.fileName;
+	document.getElementById("retoContentBox").textContent = activeChallenge.content;
+	document.getElementById("retoFeedback").textContent = "";
+	const savedNotes = localStorage.getItem("lc_notes_" + activeId) || "";
+	document.getElementById("personalNotesArea").value = savedNotes;
+	document.getElementById("notesSavedMsg").textContent = "";
+}
 
-      document.getElementById("questionBox").innerHTML = `
-        <h3>${escapeHtml(q.title)}</h3>
-        <p>${escapeHtml(q.desc)}</p>
-        <div class="row">
-          <input id="qAnswerInput" type="text" placeholder="${escapeHtml(q.placeholder)}" style="min-width:240px;" />
-          <button id="qCheckBtn">VERIFICAR RESPUESTA</button>
-        </div>
-        <p id="qFeedback" class="${alreadyDone ? "msg-ok" : "sub"}" style="margin-top:8px;">
-          ${alreadyDone ? "Ya completaste esta pregunta." : escapeHtml(q.hint)}
-        </p>
-      `;
+function renderComandosTab() {
+	const grid = document.getElementById("commandsGrid");
+	grid.innerHTML = COMMANDS_LIST.map((item, idx) => `
+	<div class="cmd-box">
+	<span class="cmd-code">${escapeHtml(item.cmd)}</span>
+	<p class="sub" style="color:var(--text); margin-bottom:8px;">${escapeHtml(item.desc)}</p>
+	<pre style="margin:0 0 8px 0;">${escapeHtml(item.example)}</pre>
+	<button class="secondary" style="font-size:12px; padding:6px 10px;" onclick="copyCommand(${idx}, this)">COPIAR COMANDO</button>
+	</div>
+	`).join("");
+}
 
-      document.getElementById("qCheckBtn").addEventListener("click", () => {
-        const ans = document.getElementById("qAnswerInput").value;
-        const fb = document.getElementById("qFeedback");
-        if (!q.check(ans)) {
-          fb.className = "msg-err";
-          fb.textContent = "Aún no coincide. " + q.hint;
-          return;
-        }
-        const freshDb = loadMembers();
-        const m = freshDb[currentId];
-        if (!m.completed[q.key]) {
-          m.completed[q.key] = true;
-          m.points += 25;
-          m.lastSeen = new Date().toISOString();
-          saveMembers(freshDb);
-          syncMemberToSheet(m);
-          renderMemberStats();
-          renderQuestionView();
-          document.getElementById("qFeedback").className = "msg-ok";
-          document.getElementById("qFeedback").textContent = `${q.okMsg} (+25 pts)`;
-        } else {
-          fb.className = "msg-ok";
-          fb.textContent = "Esta pregunta ya estaba completada.";
-        }
-      });
-    }
+function copyCommand(idx, btn) {
+	const text = COMMANDS_LIST[idx].example;
+	navigator.clipboard?.writeText(text).catch(() => {});
+	const prev = btn.textContent;
+	btn.textContent = "COPIADO";
+	setTimeout(() => { btn.textContent = prev; }, 1200);
+}
 
-    function goQuestion(idx) {
-      const total = getQuestions().length;
-      currentQIndex = Math.max(0, Math.min(total - 1, idx));
-      renderQuestionView();
-    }
+function renderAdminPanel() {
+	const list = getSortedMembers();
+	const medals = ["🥇 1.º LUGAR", "🥈 2.º LUGAR", "🥉 3.º LUGAR"];
+	document.getElementById("podiumGrid").innerHTML = [0, 1, 2].map((i) => {
+		const m = list[i];
+		if (!m) {
+			return `<div class="podium-card"><strong>${medals[i]}</strong><p class="sub" style="margin-top:6px;">Sin asignar</p></div>`;
+		}
+		return `
+		<div class="podium-card">
+		<div style="font-weight:bold; color:var(--gold);">${medals[i]}</div>
+		<div style="font-size:15px; font-weight:bold; margin-top:4px;">${escapeHtml(m.name)}</div>
+		<div class="sub">${escapeHtml(m.id)} · ${getRank(m.points)}</div>
+		<div style="margin-top:6px; color:var(--accent); font-weight:bold;">${m.points} pts</div>
+		</div>
+		`;
+	}).join("");
+	
+	document.getElementById("adminTableBody").innerHTML = list.map((m, idx) => {
+		const doneCount = Object.keys(m.completed || {}).length;
+		return `
+		<tr>
+		<td><strong>#${idx + 1}</strong></td>
+		<td>${escapeHtml(m.id)}</td>
+		<td>${escapeHtml(m.name)}</td>
+		<td><strong>${m.points}</strong></td>
+		<td>${getRank(m.points)}</td>
+		<td>${doneCount}/4</td>
+		</tr>
+		`;
+	}).join("");
+}
 
-    function renderMemberStats() {
-      const db = loadMembers();
-      const m = db[currentId];
-      if (!m) return;
-      document.getElementById("welcomeTitle").textContent = `Integrante: ${m.name} (${m.id})`;
-      document.getElementById("statId").textContent = m.id;
-      document.getElementById("statPoints").textContent = m.points;
-      document.getElementById("statRank").textContent = getRank(m.points);
-      document.getElementById("statFile").textContent = currentChallenge.fileName;
-    }
+function switchTab(tabName) {
+	document.querySelectorAll(".tab-btn").forEach((b) => {
+		b.classList.toggle("active", b.dataset.tab === tabName);
+	});
+	["modulo", "ranking", "notas", "comandos"].forEach((t) => {
+		document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+	});
+	if (tabName === "modulo") renderModuloTab();
+	if (tabName === "ranking") renderRankingTab();
+	if (tabName === "notas") renderNotasTab();
+	if (tabName === "comandos") renderComandosTab();
+}
 
-    document.getElementById("loginBtn").addEventListener("click", () => {
-      const rawId = document.getElementById("memberIdInput").value.trim().toUpperCase();
-      const rawName = document.getElementById("memberNameInput").value.trim();
-      const status = document.getElementById("loginStatus");
-      if (!rawId) {
-        status.className = "msg-err";
-        status.textContent = "Ingresa un ID de integrante (ej. LC-001).";
-        return;
-      }
-      currentId = rawId;
-      currentChallenge = buildChallenge(currentId);
-      currentQIndex = 0;
-      const member = ensureMember(currentId, rawName);
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+	btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
 
-      document.getElementById("filePreview").textContent = currentChallenge.content;
-      document.getElementById("portalSection").classList.remove("hidden");
-      status.className = "msg-ok";
-      status.textContent = `Conectado como ${member.name} (${currentId}).`;
+document.getElementById("enterPortalBtn").addEventListener("click", () => {
+	const code = document.getElementById("entryCodeInput").value.trim().toUpperCase();
+	const nameInput = document.getElementById("entryNameInput").value.trim();
+	const status = document.getElementById("entryStatus");
+	
+	if (!code) {
+		status.className = "msg-err";
+		status.textContent = "Escribe tu código de integrante (ej. LC-001).";
+		return;
+	}
+	
+	const db = loadMembers();
+	const existing = db[code];
+	const finalName = nameInput || (existing ? existing.name : code);
+	
+	if (!nameInput && !existing) {
+		status.className = "msg-err";
+		status.textContent = "Ingresa también tu nombre para registrarte en el portal.";
+		return;
+	}
+	
+	if (!existing) {
+		db[code] = { id: code, name: finalName, points: 0, completed: {}, lastSeen: new Date().toISOString() };
+	} else {
+		db[code].name = finalName;
+		db[code].lastSeen = new Date().toISOString();
+	}
+	saveMembers(db);
+	syncMemberToSheet(db[code]);
+	
+	activeId = code;
+	activeChallenge = buildChallenge(activeId);
+	activeQIndex = 0;
+	
+	document.getElementById("entryGate").classList.add("hidden");
+	document.getElementById("workspace").classList.remove("hidden");
+	renderUserBanner();
+	switchTab("modulo");
+});
 
-      renderMemberStats();
-      renderQuestionView();
-      renderSidebarRanking();
-    });
+document.getElementById("logoutBtn").addEventListener("click", () => {
+	activeId = "";
+	activeChallenge = null;
+	document.getElementById("workspace").classList.add("hidden");
+	document.getElementById("entryGate").classList.remove("hidden");
+	document.getElementById("entryStatus").textContent = "";
+});
 
-    document.getElementById("downloadFileBtn").addEventListener("click", () => {
-      if (!currentChallenge) return;
-      const blob = new Blob([currentChallenge.content], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = currentChallenge.fileName;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+document.getElementById("prevQBtn").addEventListener("click", () => goQuestion(activeQIndex - 1));
+document.getElementById("nextQBtn").addEventListener("click", () => goQuestion(activeQIndex + 1));
+document.getElementById("refreshRankingBtn").addEventListener("click", fetchRankingFromSheet);
+document.getElementById("refreshFromAdminBtn").addEventListener("click", fetchRankingFromSheet);
 
-    document.getElementById("togglePreviewBtn").addEventListener("click", () => {
-      document.getElementById("filePreview").classList.toggle("hidden");
-    });
+document.getElementById("downloadRetoBtn").addEventListener("click", () => {
+	if (!activeChallenge) return;
+	const blob = new Blob([activeChallenge.content], { type: "text/plain;charset=utf-8" });
+	const url = URL.createObjectURL(blob);
+	const a = document.createElement("a");
+	a.href = url;
+	a.download = activeChallenge.fileName;
+	a.click();
+	URL.revokeObjectURL(url);
+	document.getElementById("retoFeedback").textContent = `Descargado ${activeChallenge.fileName}`;
+});
 
-    document.getElementById("prevQBtn").addEventListener("click", () => goQuestion(currentQIndex - 1));
-    document.getElementById("nextQBtn").addEventListener("click", () => goQuestion(currentQIndex + 1));
-    document.getElementById("refreshSheetsBtn").addEventListener("click", fetchRankingFromSheet);
+document.getElementById("copyRetoBtn").addEventListener("click", () => {
+	if (!activeChallenge) return;
+	navigator.clipboard?.writeText(activeChallenge.content).catch(() => {});
+	document.getElementById("retoFeedback").textContent = "Contenido copiado al portapapeles.";
+});
 
-    document.getElementById("toggleAdminBtn").addEventListener("click", () => {
-      const panel = document.getElementById("adminPanel");
-      if (!panel.classList.contains("hidden")) {
-        panel.classList.add("hidden");
-        return;
-      }
-      const pass = document.getElementById("adminPassInput").value;
-      if (pass !== ADMIN_PASS) {
-        alert("Clave de administrador incorrecta.");
-        return;
-      }
-      panel.classList.remove("hidden");
-      renderAdminPanel();
-    });
+document.getElementById("savePersonalNotesBtn").addEventListener("click", () => {
+	if (!activeId) return;
+	const notes = document.getElementById("personalNotesArea").value;
+	localStorage.setItem("lc_notes_" + activeId, notes);
+	document.getElementById("notesSavedMsg").textContent = "Apuntes guardados en este navegador.";
+});
 
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const data = JSON.stringify(loadMembers(), null, 2);
-      const blob = new Blob([data], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "linux_cuenca_ranking.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+	const panel = document.getElementById("adminPanel");
+	if (!panel.classList.contains("hidden")) {
+		panel.classList.add("hidden");
+		return;
+	}
+	const pass = document.getElementById("adminPassInput").value;
+	if (pass !== ADMIN_PASS) {
+		alert("Clave de administrador incorrecta.");
+		return;
+	}
+	panel.classList.remove("hidden");
+	renderAdminPanel();
+});
 
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (confirm("¿Restaurar la lista inicial de los 5 integrantes con 0 puntos?")) {
-        const fresh = seedInitialDb();
-        saveMembers(fresh);
-      }
-    });
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+	const data = JSON.stringify(loadMembers(), null, 2);
+	const blob = new Blob([data], { type: "application/json" });
+	const url = URL.createObjectURL(blob);
+	const a = document.createElement("a");
+	a.href = url;
+	a.download = "linux_cuenca_datos.json";
+	a.click();
+	URL.revokeObjectURL(url);
+});
 
-    renderSidebarRanking();
-    fetchRankingFromSheet();
-  </script>
+document.getElementById("resetAllBtn").addEventListener("click", () => {
+	if (confirm("¿Restaurar los 5 integrantes iniciales con 0 puntos?")) {
+		saveMembers(seedInitialDb());
+	}
+});
+
+loadMembers();
+fetchRankingFromSheet();
+</script>
 </body>
 </html>
