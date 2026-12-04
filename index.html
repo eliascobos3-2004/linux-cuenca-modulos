@@ -62,7 +62,7 @@
     .muted { color: var(--muted); font-size: 13px; margin: 0; }
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
       margin-top: 14px;
     }
@@ -74,6 +74,10 @@
       padding: 10px 13px;
       font-size: 13px;
       text-decoration: none;
+    }
+    input:disabled, button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
     textarea { width: 100%; min-height: 115px; resize: vertical; }
     button {
@@ -100,6 +104,27 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
+    }
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+      flex-shrink: 0;
+    }
+    .avatar-sm {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--accent);
+      flex-shrink: 0;
     }
     .user-name-big {
       font-size: 22px;
@@ -204,7 +229,7 @@
       background: var(--panel-2);
       border: 1px solid #163d39;
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -241,20 +266,26 @@
   <div class="container">
     <!-- ENCABEZADO: LOGO + TÍTULO LINUX CUENCA -->
     <header class="brand-header">
-      <img src="./logo.jpg" alt="Logo Linux Cuenca" class="brand-logo" />
+      <img src="./Img/logo.jpg" alt="Logo Linux Cuenca" class="brand-logo" />
       <div>
         <h1 class="brand-title">Linux Cuenca</h1>
         <p class="muted">Comunidad y aprendizaje práctico de Linux</p>
       </div>
     </header>
 
-    <!-- INGRESO POR CREDENCIALES -->
+    <!-- INGRESO POR CREDENCIALES + SELECCIÓN DE FOTO DE PERFIL -->
     <section id="loginSection" class="card">
       <h2>Ingreso de integrante</h2>
-      <p class="muted">Ingresa tu código y tu nombre para acceder a la plataforma.</p>
+      <p class="muted">Ingresa tu código, tu nombre y elige tu imagen de perfil.</p>
       <div class="form-grid">
         <input id="credCode" type="text" placeholder="Código" autocomplete="off" />
         <input id="credName" type="text" placeholder="Nombre" autocomplete="off" />
+        <select id="credAvatar" aria-label="Imagen de perfil">
+          <option value="./Img/Arch.jpeg">Perfil: Arch</option>
+          <option value="./Img/debian.jpeg">Perfil: Debian</option>
+          <option value="./Img/parrot_os.jpeg">Perfil: Parrot OS</option>
+          <option value="./Img/Ubuntu.jpeg">Perfil: Ubuntu</option>
+        </select>
       </div>
       <div class="row" style="margin-top: 14px;">
         <button id="loginBtn">Entrar</button>
@@ -265,12 +296,21 @@
     <!-- ESPACIO DEL INTEGRANTE -->
     <main id="memberSpace" class="hidden">
       <section class="profile-highlight">
-        <div>
-          <p class="muted">INTEGRANTE</p>
-          <p id="activeName" class="user-name-big">-</p>
-          <span id="activeRank" class="rank-badge">Rango: -</span>
+        <div class="profile-left">
+          <img id="activeAvatar" src="./Img/Arch.jpeg" alt="Foto de perfil" class="avatar-lg" />
+          <div>
+            <p class="muted">INTEGRANTE</p>
+            <p id="activeName" class="user-name-big">-</p>
+            <span id="activeRank" class="rank-badge">Rango: -</span>
+          </div>
         </div>
         <div class="row">
+          <select id="changeAvatarSelect" aria-label="Cambiar imagen de perfil">
+            <option value="./Img/Arch.jpeg">Arch</option>
+            <option value="./Img/debian.jpeg">Debian</option>
+            <option value="./Img/parrot_os.jpeg">Parrot OS</option>
+            <option value="./Img/Ubuntu.jpeg">Ubuntu</option>
+          </select>
           <strong id="activePoints" style="color: var(--cyan); font-size: 16px;">0 pts</strong>
           <button id="logoutBtn" class="secondary">Salir</button>
         </div>
@@ -304,15 +344,15 @@
         </button>
       </nav>
 
-      <!-- 1. MÓDULO (EXCLUSIVO APRENDIZAJE: 4 CLASES + PDF DE LA CLASE ACTUAL) -->
+      <!-- 1. MÓDULO (APRENDIZAJE + PDF DE LA CLASE ACTUAL) -->
       <section id="sec-modulo" class="card">
         <h2>Módulo — Aprendizaje</h2>
-        <p class="muted">Selecciona el módulo y la clase (4 clases por módulo) para leer su teoría y descargar el PDF de la clase actual.</p>
+        <p class="muted">Selecciona el módulo y la clase (4 clases por módulo) para leer la teoría y descargar el PDF de la clase actual.</p>
 
         <div class="row" style="margin-top: 12px;">
           <label>Módulo:
             <select id="modSelect">
-              <option value="1">Módulo 1 — Fundamentos y Terminal</option>
+              <option value="1">Módulo 1 — Entorno, Rutas y Terminal</option>
               <option value="2">Módulo 2 — Archivos, Permisos y Procesos</option>
             </select>
           </label>
@@ -325,16 +365,16 @@
           <p id="modClassTheory"></p>
           <pre id="modClassSnippet"></pre>
           <div class="row" style="margin-top: 10px;">
-            <a id="modPdfLink" class="dl-btn" href="./recursos/m1-c1.pdf" download>Descargar PDF de la clase</a>
+            <a id="modPdfLink" class="dl-btn" href="./recursos/mod1-clase1.pdf" download>Descargar PDF de la clase</a>
             <span id="modPdfHint" class="muted"></span>
           </div>
         </div>
       </section>
 
-      <!-- 2. ACTIVIDADES (POR MÓDULO Y CLASE + PUNTOS POR DIFERENCIA DE TIEMPO) -->
+      <!-- 2. ACTIVIDADES (BLOQUEADAS AL ACERTAR + BONO POR RAPIDEZ) -->
       <section id="sec-actividades" class="card hidden">
         <h2>Actividades</h2>
-        <p class="muted">Responde las actividades de cada clase. Mientras más rápido completes el ejercicio, mayor bono de tiempo obtienes.</p>
+        <p class="muted">Actividades por módulo y clase. Una vez respondida correctamente, la actividad queda bloqueada para evitar reenvíos o puntos duplicados.</p>
 
         <div class="row" style="margin-top: 12px;">
           <label>Módulo:
@@ -358,7 +398,7 @@
         </div>
       </section>
 
-      <!-- 3. RANKING (TODOS LOS PARTICIPANTES PARA UBICAR TU LUGAR) -->
+      <!-- 3. RANKING (CON FOTO DE PERFIL DE CADA INTEGRANTE) -->
       <section id="sec-ranking" class="card hidden">
         <div class="row" style="justify-content: space-between; margin-bottom: 6px;">
           <div>
@@ -370,10 +410,10 @@
         <ul id="rankingList" class="rank-list"></ul>
       </section>
 
-      <!-- 4. NOTAS (ARCHIVO PERSONALIZADO POR MÓDULO Y CLASE + APUNTES) -->
+      <!-- 4. NOTAS (SOLO DESCARGA DE ARCHIVO PERSONALIZADO + APUNTES; SIN MOSTRAR CONTENIDO SECRETO) -->
       <section id="sec-notas" class="card hidden">
         <h2>Notas</h2>
-        <p class="muted">Descarga tu archivo personalizado según el módulo y la clase para resolver las actividades.</p>
+        <p class="muted">Descarga tu archivo personalizado de la clase y ábrelo en tu equipo para resolver las actividades.</p>
 
         <div class="row" style="margin-top: 12px;">
           <label>Módulo:
@@ -387,10 +427,9 @@
 
         <div class="sub-box">
           <h3 id="notesFileTitle">Archivo personalizado</h3>
-          <pre id="notesFileContent"></pre>
+          <p class="muted" style="margin-bottom: 10px;">El contenido del archivo no se muestra aquí para que lo revises directamente desde el archivo descargado.</p>
           <div class="row">
             <button id="downloadClassNoteBtn" class="secondary">Descargar archivo de la clase</button>
-            <button id="copyClassNoteBtn" class="secondary">Copiar contenido</button>
           </div>
           <p id="notesFileMsg" class="ok"></p>
         </div>
@@ -405,7 +444,7 @@
         </div>
       </section>
 
-      <!-- 5. COMANDOS (ORGANIZADO POR MÓDULO Y CLASE) -->
+      <!-- 5. COMANDOS (POR MÓDULO Y CLASE) -->
       <section id="sec-comandos" class="card hidden">
         <h2>Comandos</h2>
         <p class="muted">Comandos organizados por módulo y clase.</p>
@@ -423,10 +462,10 @@
         <div id="cmdCardsContainer" class="cmd-list"></div>
       </section>
 
-      <!-- 6. RETO (CIERRE DE MÓDULO + MAYOR PUNTUACIÓN POR DIFERENCIA DE TIEMPO) -->
+      <!-- 6. RETO (BLOQUEADO AL ACERTAR + BONO POR RAPIDEZ) -->
       <section id="sec-reto" class="card hidden">
         <h2>Reto</h2>
-        <p class="muted">Ejercicios finales del módulo para marcar diferencia en el ranking según la rapidez y ventaja de tiempo en tu respuesta.</p>
+        <p class="muted">Ejercicios finales del módulo para marcar diferencia en el ranking según la rapidez en tu respuesta. Una vez completado, queda bloqueado.</p>
 
         <div class="row" style="margin-top: 12px;">
           <label>Módulo:
@@ -453,89 +492,97 @@
 
   <script>
     const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzeh1ZUJfgt4BJ_-yHdccUypoZduVpoK0JgK5lmD6uYsM87SGlcrjFJuzcPT0atyUTf/exec";
-    const STORAGE_KEY = "linux_cuenca_v4_store";
+    const STORAGE_KEY = "linux_cuenca_v5_store";
 
-    const BASE_MEMBERS = [
-      { code: "LC-001", name: "Seth Caicedo", points: 0, done: {}, timings: {}, notes: {} },
-      { code: "LC-002", name: "Victor Mendoza", points: 0, done: {}, timings: {}, notes: {} },
-      { code: "LC-003", name: "Elias Cobos", points: 0, done: {}, timings: {}, notes: {} },
-      { code: "LC-004", name: "Paulo Pando", points: 0, done: {}, timings: {}, notes: {} },
-      { code: "LC-005", name: "Samuel Patiño", points: 0, done: {}, timings: {}, notes: {} }
+    const AVATARS = [
+      "./Img/Arch.jpeg",
+      "./Img/debian.jpeg",
+      "./Img/parrot_os.jpeg",
+      "./Img/Ubuntu.jpeg"
     ];
 
+    const BASE_MEMBERS = [
+      { code: "LC-001", name: "Seth Caicedo", avatar: "./Img/Arch.jpeg", points: 0, done: {}, timings: {}, notes: {} },
+      { code: "LC-002", name: "Victor Mendoza", avatar: "./Img/Ubuntu.jpeg", points: 0, done: {}, timings: {}, notes: {} },
+      { code: "LC-003", name: "Elias Cobos", avatar: "./Img/parrot_os.jpeg", points: 0, done: {}, timings: {}, notes: {} },
+      { code: "LC-004", name: "Paulo Pando", avatar: "./Img/debian.jpeg", points: 0, done: {}, timings: {}, notes: {} },
+      { code: "LC-005", name: "Samuel Patiño", avatar: "./Img/Arch.jpeg", points: 0, done: {}, timings: {}, notes: {} }
+    ];
+
+    // Clase 1 definida y encadenada en Módulo, Comandos, Notas, Actividades y Reto
     const CURRICULUM = {
       1: {
         name: "Módulo 1",
         classes: {
           1: {
-            title: "Clase 1: Linux, el shell y rutas",
-            theory: "Conoce qué es el shell y cómo ubicarte o moverte entre carpetas usando rutas.",
+            title: "Clase 1: Entorno Linux, rutas y navegación básica",
+            theory: "En esta primera clase aprenderás qué es el shell de Linux, cómo identificar en qué ruta estás parado y cómo moverte entre directorios usando rutas absolutas o relativas.",
             snippet: "pwd\nls -la\ncd ..",
             pdf: "./recursos/mod1-clase1.pdf",
             commands: [
-              { cmd: "pwd", desc: "Muestra el directorio actual.", ex: "pwd" },
-              { cmd: "ls -la", desc: "Lista archivos y carpetas (incluye ocultos).", ex: "ls -la" },
-              { cmd: "cd", desc: "Cambia de directorio.", ex: "cd .." }
+              { cmd: "pwd", desc: "Muestra la ruta completa del directorio actual.", ex: "pwd" },
+              { cmd: "ls -la", desc: "Lista archivos y carpetas, incluyendo ocultos.", ex: "ls -la" },
+              { cmd: "cd", desc: "Cambia de directorio (cd carpeta, cd .., cd ~).", ex: "cd .." },
+              { cmd: "clear", desc: "Limpia la pantalla de la terminal.", ex: "clear" }
             ],
             activity: {
               basePts: 20,
               maxTimeBonus: 15,
-              prompt: "Escribe el comando que imprime la ruta del directorio actual.",
-              hint: "Tres letras en minúsculas (ver Comandos · Clase 1).",
+              prompt: "Clase 1: ¿Qué comando muestra en pantalla la ruta completa del directorio actual?",
+              hint: "Revisa la sección Comandos · Módulo 1 · Clase 1.",
               validate: (v) => v.trim().toLowerCase() === "pwd"
             }
           },
           2: {
             title: "Clase 2: Leer y explorar archivos de texto",
-            theory: "Aprende a revisar archivos completos o inspeccionar sus primeras y últimas líneas.",
+            theory: "Aprende a leer archivos y revisar el inicio o el final de su contenido desde la terminal.",
             snippet: "cat archivo.txt\nhead -n 5 archivo.txt\ntail -n 3 archivo.txt",
             pdf: "./recursos/mod1-clase2.pdf",
             commands: [
               { cmd: "cat", desc: "Muestra el contenido completo de un archivo.", ex: "cat notas.txt" },
-              { cmd: "tail -n N", desc: "Muestra las últimas N líneas de un archivo.", ex: "tail -n 3 notas.txt" },
-              { cmd: "head -n N", desc: "Muestra las primeras N líneas.", ex: "head -n 3 notas.txt" }
+              { cmd: "tail -n N", desc: "Muestra las últimas N líneas de un archivo.", ex: "tail -n 2 notas.txt" },
+              { cmd: "head -n N", desc: "Muestra las primeras N líneas.", ex: "head -n 2 notas.txt" }
             ],
             activity: {
               basePts: 20,
               maxTimeBonus: 15,
-              prompt: "¿Qué comando muestra las últimas líneas de un archivo?",
+              prompt: "Clase 2: ¿Qué comando muestra las últimas líneas de un archivo?",
               hint: "Empieza con tail.",
               validate: (v) => v.trim().toLowerCase().startsWith("tail")
             }
           },
           3: {
             title: "Clase 3: Buscar información y gestionar archivos",
-            theory: "Filtra líneas dentro de un archivo de notas y organiza carpetas o copias.",
+            theory: "Filtra datos dentro de archivos descargados y organiza carpetas o copias.",
             snippet: "grep -i \"CLAVE\" archivo.txt\nmkdir carpeta\ncp a.txt b.txt",
             pdf: "./recursos/mod1-clase3.pdf",
             commands: [
               { cmd: "grep -i", desc: "Busca texto dentro de un archivo.", ex: "grep -i \"CLAVE\" archivo.txt" },
               { cmd: "mkdir", desc: "Crea una carpeta nueva.", ex: "mkdir practicas" },
-              { cmd: "cp", desc: "Copia archivos o carpetas.", ex: "cp orig.txt copia.txt" }
+              { cmd: "cp", desc: "Copia archivos.", ex: "cp orig.txt copia.txt" }
             ],
             activity: {
               basePts: 20,
               maxTimeBonus: 15,
-              prompt: "Revisa tu archivo personalizado de Módulo 1 · Clase 3 en Notas y escribe el valor de CLAVE_CLASE.",
-              hint: "Busca CLAVE_CLASE en tu archivo de Notas (Módulo 1 · Clase 3).",
+              prompt: "Clase 3: Descarga tu archivo de Notas (Módulo 1 · Clase 3) e ingresa el valor de CLAVE_CLASE.",
+              hint: "Abre el archivo descargado desde Notas · Módulo 1 · Clase 3.",
               validate: (v, ctx) => v.trim().toUpperCase() === ctx.noteData.clave.toUpperCase()
             }
           },
           4: {
             title: "Clase 4: Ayuda en terminal y cierre de clase",
-            theory: "Consulta opciones de comandos y lee el mensaje final de tu archivo de notas de la clase 4.",
-            snippet: "comando --help\necho \"Linux Cuenca\"\nclear",
+            theory: "Usa la ayuda integrada de la terminal y revisa el mensaje final de tu archivo de notas.",
+            snippet: "comando --help\necho \"Linux Cuenca\"",
             pdf: "./recursos/mod1-clase4.pdf",
             commands: [
-              { cmd: "--help", desc: "Muestra ayuda rápida de un comando.", ex: "tail --help" },
-              { cmd: "echo", desc: "Imprime texto en pantalla.", ex: "echo \"Hola Linux Cuenca\"" },
-              { cmd: "clear", desc: "Limpia la pantalla de la terminal.", ex: "clear" }
+              { cmd: "--help", desc: "Muestra ayuda rápida de un comando.", ex: "pwd --help" },
+              { cmd: "echo", desc: "Imprime texto en pantalla.", ex: "echo \"Hola Linux Cuenca\"" }
             ],
             activity: {
               basePts: 20,
               maxTimeBonus: 15,
-              prompt: "Revisa tu archivo de Notas (Módulo 1 · Clase 4) y escribe el texto de MENSAJE_CLASE.",
-              hint: "Copia el texto que aparece después de MENSAJE_CLASE:.",
+              prompt: "Clase 4: Descarga tu archivo de Notas (Módulo 1 · Clase 4) e ingresa MENSAJE_CLASE.",
+              hint: "Revisa el archivo descargado desde Notas · Módulo 1 · Clase 4.",
               validate: (v, ctx) => v.trim().toLowerCase() === ctx.noteData.msg.toLowerCase()
             }
           }
@@ -543,9 +590,9 @@
         challenge: {
           basePts: 40,
           maxTimeBonus: 30,
-          title: "Reto Final — Módulo 1",
-          desc: "Abre tu archivo de Notas del Módulo 1 · Clase 4 y escribe exactamente el código FINAL_RETO_M1 para marcar diferencia en el ranking.",
-          hint: "Busca FINAL_RETO_M1: en tu archivo de Notas del Módulo 1 · Clase 4.",
+          title: "Reto Final — Módulo 1 (Clase 1 a 4)",
+          desc: "Descarga tu archivo de Notas del Módulo 1 · Clase 4 y escribe exactamente el código FINAL_RETO_M1 para marcar diferencia en el ranking.",
+          hint: "Abre el archivo descargado de Notas · Módulo 1 · Clase 4 y busca FINAL_RETO_M1.",
           validate: (v, ctx) => v.trim().toUpperCase() === ctx.retoCode.toUpperCase()
         }
       },
@@ -554,7 +601,7 @@
         classes: {
           1: {
             title: "Clase 1: Permisos de archivos",
-            theory: "Comprende lectura (r), escritura (w) y ejecución (x) en Linux.",
+            theory: "Comprende permisos de lectura, escritura y ejecución en Linux.",
             snippet: "ls -l\nchmod +x script.sh",
             pdf: "./recursos/mod2-clase1.pdf",
             commands: [
@@ -564,57 +611,57 @@
             activity: {
               basePts: 20,
               maxTimeBonus: 15,
-              prompt: "¿Qué comando se usa para cambiar permisos de archivos en Linux?",
+              prompt: "¿Qué comando cambia permisos de archivos en Linux?",
               hint: "Empieza con chmod.",
               validate: (v) => v.trim().toLowerCase().startsWith("chmod")
             }
           },
           2: {
             title: "Clase 2: Usuarios y privilegios",
-            theory: "Conoce tu usuario actual y cómo ejecutar órdenes con privilegios administrativos.",
-            snippet: "whoami\nsudo apt update",
+            theory: "Identifica tu usuario actual y ejecuta órdenes con privilegios.",
+            snippet: "whoami\nsudo ls",
             pdf: "./recursos/mod2-clase2.pdf",
             commands: [
               { cmd: "whoami", desc: "Muestra el usuario activo.", ex: "whoami" },
-              { cmd: "sudo", desc: "Ejecuta un comando como superusuario.", ex: "sudo ls /root" }
+              { cmd: "sudo", desc: "Ejecuta como superusuario.", ex: "sudo ls" }
             ],
             activity: {
               basePts: 20,
               maxTimeBonus: 15,
-              prompt: "¿Qué comando muestra el nombre del usuario actual?",
-              hint: "Es una pregunta en inglés pegada: whoami.",
+              prompt: "¿Qué comando muestra el usuario activo?",
+              hint: "Escribe whoami.",
               validate: (v) => v.trim().toLowerCase() === "whoami"
             }
           },
           3: {
             title: "Clase 3: Procesos en ejecución",
-            theory: "Observa los procesos activos en el sistema.",
+            theory: "Consulta los procesos activos del sistema.",
             snippet: "ps aux",
             pdf: "./recursos/mod2-clase3.pdf",
             commands: [
-              { cmd: "ps aux", desc: "Lista los procesos en ejecución.", ex: "ps aux" }
+              { cmd: "ps aux", desc: "Lista procesos en ejecución.", ex: "ps aux" }
             ],
             activity: {
               basePts: 20,
               maxTimeBonus: 15,
-              prompt: "Escribe el comando base para listar procesos activos.",
-              hint: "Dos letras: ps.",
+              prompt: "¿Qué comando base lista procesos?",
+              hint: "Empieza con ps.",
               validate: (v) => v.trim().toLowerCase().startsWith("ps")
             }
           },
           4: {
-            title: "Clase 4: Espacio en disco y memoria",
-            theory: "Revisa el espacio disponible en el sistema de archivos.",
+            title: "Clase 4: Espacio en disco",
+            theory: "Revisa el espacio disponible en el sistema.",
             snippet: "df -h",
             pdf: "./recursos/mod2-clase4.pdf",
             commands: [
-              { cmd: "df -h", desc: "Muestra espacio libre en disco legible.", ex: "df -h" }
+              { cmd: "df -h", desc: "Muestra espacio en disco legible.", ex: "df -h" }
             ],
             activity: {
               basePts: 20,
               maxTimeBonus: 15,
-              prompt: "Revisa tu archivo de Notas (Módulo 2 · Clase 4) e ingresa MENSAJE_CLASE.",
-              hint: "Mira MENSAJE_CLASE: en Notas · Módulo 2 · Clase 4.",
+              prompt: "Descarga tu archivo de Notas (Módulo 2 · Clase 4) e ingresa MENSAJE_CLASE.",
+              hint: "Revisa el archivo descargado desde Notas · Módulo 2 · Clase 4.",
               validate: (v, ctx) => v.trim().toLowerCase() === ctx.noteData.msg.toLowerCase()
             }
           }
@@ -623,8 +670,8 @@
           basePts: 40,
           maxTimeBonus: 30,
           title: "Reto Final — Módulo 2",
-          desc: "Ingresa el valor de FINAL_RETO_M2 desde tu archivo de Notas del Módulo 2 · Clase 4.",
-          hint: "Busca FINAL_RETO_M2: en Notas · Módulo 2 · Clase 4.",
+          desc: "Descarga tu archivo de Notas del Módulo 2 · Clase 4 e ingresa FINAL_RETO_M2.",
+          hint: "Busca FINAL_RETO_M2 en tu archivo descargado.",
           validate: (v, ctx) => v.trim().toUpperCase() === ctx.retoCode.toUpperCase()
         }
       }
@@ -686,8 +733,8 @@
 
     function initDefaultStore() {
       const map = {};
-      BASE_MEMBERS.forEach((m) => {
-        map[m.code] = { ...m };
+      BASE_MEMBERS.forEach((m, idx) => {
+        map[m.code] = { ...m, avatar: m.avatar || AVATARS[idx % AVATARS.length] };
       });
       return map;
     }
@@ -720,10 +767,18 @@
         const data = await res.json();
         if (!data.ok || !Array.isArray(data.members)) return;
         const store = loadStore();
-        data.members.forEach((row) => {
+        data.members.forEach((row, idx) => {
           const code = String(row.id || row.codigo || "").trim().toUpperCase();
           if (!code) return;
-          const prev = store[code] || { code, name: code, points: 0, done: {}, timings: {}, notes: {} };
+          const prev = store[code] || {
+            code,
+            name: code,
+            avatar: AVATARS[idx % AVATARS.length],
+            points: 0,
+            done: {},
+            timings: {},
+            notes: {}
+          };
           store[code] = {
             ...prev,
             code,
@@ -762,7 +817,6 @@
         currentUser.timings[taskKey] = now;
       }
       const elapsedSec = Math.max(0, (now - currentUser.timings[taskKey]) / 1000);
-      // Ventaja de tiempo: respuesta rápida (<= 15s) obtiene bono máximo; decae progresivamente hasta 120s
       if (elapsedSec <= 15) return maxBonus;
       if (elapsedSec >= 120) return 2;
       const ratio = 1 - (elapsedSec - 15) / (120 - 15);
@@ -770,6 +824,9 @@
     }
 
     function renderHighlight() {
+      const av = currentUser.avatar || "./Img/Arch.jpeg";
+      document.getElementById("activeAvatar").src = av;
+      document.getElementById("changeAvatarSelect").value = av;
       document.getElementById("activeName").textContent = currentUser.name;
       document.getElementById("activeRank").textContent = `Rango: ${getRank(currentUser.points)}`;
       document.getElementById("activePoints").textContent = `${currentUser.points} pts`;
@@ -815,14 +872,21 @@
         saveStore(st);
       }
       const act = CURRICULUM[actMod].classes[actClass].activity;
-      const already = !!(currentUser.done && currentUser.done[taskKey]);
+      const locked = !!(currentUser.done && currentUser.done[taskKey]);
+      const input = document.getElementById("actInput");
+      const btn = document.getElementById("actCheckBtn");
+
       document.getElementById("actTitle").textContent = `Actividad · Módulo ${actMod} · Clase ${actClass} (${act.basePts} pts base + hasta ${act.maxTimeBonus} pts por rapidez)`;
       document.getElementById("actDesc").textContent = act.prompt;
-      document.getElementById("actTimerInfo").textContent = already
-        ? "Actividad ya completada."
+      input.disabled = locked;
+      btn.disabled = locked;
+      input.value = locked ? "COMPLETADA Y BLOQUEADA" : "";
+      document.getElementById("actTimerInfo").textContent = locked
+        ? "Estado: bloqueada tras responder correctamente."
         : "Cronómetro activo: responde rápido para sumar mayor bono por diferencia de tiempo.";
-      document.getElementById("actInput").value = "";
-      document.getElementById("actFeedback").textContent = already ? "Ya sumaste puntos en esta actividad." : act.hint;
+      document.getElementById("actFeedback").textContent = locked
+        ? "Esta actividad ya fue respondida y bloqueada para evitar puntos extra."
+        : act.hint;
     }
 
     function renderRanking() {
@@ -836,10 +900,12 @@
       document.getElementById("rankingList").innerHTML = sorted.map((u, idx) => {
         const pos = idx + 1;
         const isMe = u.code === currentUser.code;
+        const av = u.avatar || "./Img/Arch.jpeg";
         return `
           <li class="rank-row ${isMe ? "me" : ""}">
             <div class="row" style="gap: 12px;">
               <span class="pos ${medals[pos] || ""}">#${pos}</span>
+              <img src="${av}" alt="Perfil de ${u.name}" class="avatar-sm" />
               <div>
                 <strong>${u.name}</strong> ${isMe ? "<span style='color:var(--accent);'>(Tú)</span>" : ""}
                 <div class="muted">${u.code} · ${getRank(u.points)}</div>
@@ -858,7 +924,6 @@
       });
       const note = buildClassNote(currentUser.code, notesMod, notesClass);
       document.getElementById("notesFileTitle").textContent = `Archivo personalizado: ${note.fileName}`;
-      document.getElementById("notesFileContent").textContent = note.content;
       document.getElementById("notesFileMsg").textContent = "";
       const noteKey = `m${notesMod}_c${notesClass}`;
       document.getElementById("classNotesArea").value = (currentUser.notes && currentUser.notes[noteKey]) || "";
@@ -898,14 +963,21 @@
         saveStore(st);
       }
       const reto = CURRICULUM[retoMod].challenge;
-      const already = !!(currentUser.done && currentUser.done[taskKey]);
+      const locked = !!(currentUser.done && currentUser.done[taskKey]);
+      const input = document.getElementById("retoInput");
+      const btn = document.getElementById("retoCheckBtn");
+
       document.getElementById("retoTitle").textContent = `${reto.title} (${reto.basePts} pts base + hasta ${reto.maxTimeBonus} pts por rapidez)`;
       document.getElementById("retoDesc").textContent = reto.desc;
-      document.getElementById("retoTimerInfo").textContent = already
-        ? "Reto ya completado."
-        : "Tiempo de respuesta activo: gana mayor bonificación respondiendo antes que los demás.";
-      document.getElementById("retoInput").value = "";
-      document.getElementById("retoFeedback").textContent = already ? "Ya completaste este reto." : reto.hint;
+      input.disabled = locked;
+      btn.disabled = locked;
+      input.value = locked ? "COMPLETADO Y BLOQUEADO" : "";
+      document.getElementById("retoTimerInfo").textContent = locked
+        ? "Estado: bloqueado tras superar el reto."
+        : "Tiempo de respuesta activo: gana mayor bonificación respondiendo rápido.";
+      document.getElementById("retoFeedback").textContent = locked
+        ? "Este reto ya fue completado y bloqueado."
+        : reto.hint;
     }
 
     function switchSection(name) {
@@ -959,9 +1031,22 @@
       renderReto();
     });
 
+    document.getElementById("changeAvatarSelect").addEventListener("change", (e) => {
+      if (!currentUser) return;
+      currentUser.avatar = e.target.value;
+      const store = loadStore();
+      store[currentUser.code] = currentUser;
+      saveStore(store);
+      renderHighlight();
+      if (!document.getElementById("sec-ranking").classList.contains("hidden")) {
+        renderRanking();
+      }
+    });
+
     document.getElementById("loginBtn").addEventListener("click", async () => {
       const code = document.getElementById("credCode").value.trim().toUpperCase();
       const name = document.getElementById("credName").value.trim();
+      const avatar = document.getElementById("credAvatar").value;
       const msg = document.getElementById("loginMsg");
       if (!code || !name) {
         msg.textContent = "Completa código y nombre.";
@@ -970,9 +1055,10 @@
       msg.textContent = "";
       const store = loadStore();
       if (!store[code]) {
-        store[code] = { code, name, points: 0, done: {}, timings: {}, notes: {} };
+        store[code] = { code, name, avatar, points: 0, done: {}, timings: {}, notes: {} };
       } else {
         store[code].name = name;
+        store[code].avatar = avatar;
       }
       saveStore(store);
       currentUser = store[code];
@@ -995,6 +1081,8 @@
 
     document.getElementById("actCheckBtn").addEventListener("click", async () => {
       const taskKey = `act_m${actMod}_c${actClass}`;
+      if (currentUser.done && currentUser.done[taskKey]) return;
+
       const act = CURRICULUM[actMod].classes[actClass].activity;
       const val = document.getElementById("actInput").value;
       const fb = document.getElementById("actFeedback");
@@ -1002,10 +1090,6 @@
 
       if (!act.validate(val, { noteData })) {
         fb.textContent = "Respuesta incorrecta. " + act.hint;
-        return;
-      }
-      if (currentUser.done[taskKey]) {
-        fb.textContent = "Ya completaste esta actividad.";
         return;
       }
       const bonus = computeTimeBonus(taskKey, act.maxTimeBonus);
@@ -1017,12 +1101,15 @@
       store[currentUser.code] = currentUser;
       saveStore(store);
       renderHighlight();
-      fb.textContent = `¡Correcto! +${act.basePts} pts base + ${bonus} pts por rapidez = +${earned} pts.`;
+      renderActividades();
+      document.getElementById("actFeedback").textContent = `¡Correcto! +${act.basePts} pts base + ${bonus} pts por rapidez = +${earned} pts. (Actividad bloqueada)`;
       await syncScoreToSheet(currentUser);
     });
 
     document.getElementById("retoCheckBtn").addEventListener("click", async () => {
       const taskKey = `reto_m${retoMod}`;
+      if (currentUser.done && currentUser.done[taskKey]) return;
+
       const reto = CURRICULUM[retoMod].challenge;
       const val = document.getElementById("retoInput").value;
       const fb = document.getElementById("retoFeedback");
@@ -1030,10 +1117,6 @@
 
       if (!reto.validate(val, { noteData })) {
         fb.textContent = "Aún no coincide. " + reto.hint;
-        return;
-      }
-      if (currentUser.done[taskKey]) {
-        fb.textContent = "Ya completaste este reto.";
         return;
       }
       const bonus = computeTimeBonus(taskKey, reto.maxTimeBonus);
@@ -1045,7 +1128,8 @@
       store[currentUser.code] = currentUser;
       saveStore(store);
       renderHighlight();
-      fb.textContent = `¡Reto superado! +${reto.basePts} pts base + ${bonus} pts por rapidez = +${earned} pts.`;
+      renderReto();
+      document.getElementById("retoFeedback").textContent = `¡Reto superado! +${reto.basePts} pts base + ${bonus} pts por rapidez = +${earned} pts. (Reto bloqueado)`;
       await syncScoreToSheet(currentUser);
     });
 
@@ -1064,12 +1148,6 @@
       a.click();
       URL.revokeObjectURL(url);
       document.getElementById("notesFileMsg").textContent = `Descargado ${note.fileName}`;
-    });
-
-    document.getElementById("copyClassNoteBtn").addEventListener("click", () => {
-      const note = buildClassNote(currentUser.code, notesMod, notesClass);
-      navigator.clipboard?.writeText(note.content).catch(() => {});
-      document.getElementById("notesFileMsg").textContent = "Contenido copiado.";
     });
 
     document.getElementById("saveClassNotesBtn").addEventListener("click", () => {
