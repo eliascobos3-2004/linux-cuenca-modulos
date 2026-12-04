@@ -515,11 +515,11 @@ const CURRICULUM = {
 		name: "Módulo 1",
 		classes: {
 			1: {
-				title: "Clase 1: Entorno Linux, rutas y navegación básica",
-				theory: "En esta primera clase aprenderás qué es el shell de Linux, cómo identificar en qué ruta estás parado y cómo moverte entre directorios usando rutas absolutas o relativas.",
-				snippet: "pwd\nls -la\ncd ..",
-				pdf: "./recursos/mod1-clase1.pdf",
-				commands: [
+  title: "Clase 1: Entorno Linux, rutas y navegación básica",
+  theory: "En esta primera clase aprenderás qué es el shell de Linux, cómo identificar en qué ruta estás parado y cómo moverte entre directorios usando rutas absolutas o relativas.",
+  snippet: "pwd\nls -la\ncd ..",
+  pdf: "./recursos/mod1-clase1.pdf",
+  commands: [
 					{ cmd: "pwd", desc: "Muestra la ruta completa del directorio actual.", ex: "pwd" },
 					{ cmd: "ls -la", desc: "Lista archivos y carpetas, incluyendo ocultos.", ex: "ls -la" },
 					{ cmd: "cd", desc: "Cambia de directorio (cd carpeta, cd .., cd ~).", ex: "cd .." },
@@ -761,36 +761,56 @@ function saveStore(store) {
 }
 
 async function fetchAllMembersFromSheet() {
-	if (!SHEETS_WEBAPP_URL) return;
-	try {
-		const res = await fetch(SHEETS_WEBAPP_URL);
-		const data = await res.json();
-		if (!data.ok || !Array.isArray(data.members)) return;
-		const store = loadStore();
-		data.members.forEach((row, idx) => {
-			const code = String(row.id || row.codigo || "").trim().toUpperCase();
-			if (!code) return;
-			const prev = store[code] || {
-				code,
-				name: code,
-				avatar: AVATARS[idx % AVATARS.length],
-				points: 0,
-				done: {},
-				timings: {},
-				notes: {}
-			};
-			store[code] = {
-				...prev,
-				code,
-				name: row.nombre || row.name || prev.name,
-				points: Math.max(Number(prev.points || 0), Number(row.puntos || 0))
-			};
-		});
-		saveStore(store);
-		if (currentUser) renderHighlight();
-	} catch {}
-}
+  if (!SHEETS_WEBAPP_URL) return;
+  try {
+    const res = await fetch(SHEETS_WEBAPP_URL);
+    const data = await res.json();
+    if (!data.ok || !Array.isArray(data.members)) return;
 
+    const store = loadStore();
+    data.members.forEach((row, idx) => {
+      const code = String(row.id || row.codigo || "").trim().toUpperCase();
+      if (!code) return;
+
+      const sheetPoints = Number(row.puntos || 0);
+      const prev = store[code] || {
+        code,
+        name: code,
+        avatar: AVATARS[idx % AVATARS.length],
+        points: 0,
+        done: {},
+        timings: {},
+        notes: {}
+      };
+
+      const resetDone = sheetPoints === 0 ? {} : (prev.done || {});
+      const resetTimings = sheetPoints === 0 ? {} : (prev.timings || {});
+
+      store[code] = {
+        ...prev,
+        code,
+        name: row.nombre || row.name || prev.name,
+        points: sheetPoints,
+        done: resetDone,
+        timings: resetTimings
+      };
+    });
+
+    saveStore(store);
+
+    if (currentUser && store[currentUser.code]) {
+      currentUser = store[currentUser.code];
+      renderHighlight();
+      if (!document.getElementById("sec-actividades").classList.contains("hidden")) {
+        renderActividades();
+      }
+      if (!document.getElementById("sec-reto").classList.contains("hidden")) {
+        renderReto();
+      }
+    }
+  } catch {}
+}
+	
 async function syncScoreToSheet(user) {
 	if (!SHEETS_WEBAPP_URL) return;
 	try {
