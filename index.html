@@ -763,7 +763,8 @@ function saveStore(store) {
 async function fetchAllMembersFromSheet() {
   if (!SHEETS_WEBAPP_URL) return;
   try {
-    const res = await fetch(SHEETS_WEBAPP_URL);
+    const url = `${SHEETS_WEBAPP_URL}?t=${Date.now()}`;
+    const res = await fetch(url, { cache: "no-store" });
     const data = await res.json();
     if (!data.ok || !Array.isArray(data.members)) return;
 
@@ -783,16 +784,13 @@ async function fetchAllMembersFromSheet() {
         notes: {}
       };
 
-      const resetDone = sheetPoints === 0 ? {} : (prev.done || {});
-      const resetTimings = sheetPoints === 0 ? {} : (prev.timings || {});
-
       store[code] = {
         ...prev,
         code,
         name: row.nombre || row.name || prev.name,
         points: sheetPoints,
-        done: resetDone,
-        timings: resetTimings
+        done: sheetPoints === 0 ? {} : (prev.done || {}),
+        timings: sheetPoints === 0 ? {} : (prev.timings || {})
       };
     });
 
@@ -808,7 +806,12 @@ async function fetchAllMembersFromSheet() {
         renderReto();
       }
     }
-  } catch {}
+    if (!document.getElementById("sec-ranking").classList.contains("hidden")) {
+      renderRanking();
+    }
+  } catch (err) {
+    console.error("Error leyendo Google Sheets:", err);
+  }
 }
 	
 async function syncScoreToSheet(user) {
