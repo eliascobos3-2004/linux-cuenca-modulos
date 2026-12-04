@@ -12,6 +12,9 @@
       --border: #174a42;
       --accent: #39ff9e;
       --cyan: #38d9ff;
+      --gold: #ffd166;
+      --silver: #cbd5e1;
+      --bronze: #f4a261;
       --text: #e8fff5;
       --muted: #8cb8aa;
     }
@@ -23,7 +26,7 @@
       padding: 18px;
       line-height: 1.5;
     }
-    .container { max-width: 1020px; margin: 0 auto; }
+    .container { max-width: 1080px; margin: 0 auto; }
     .brand-header {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -63,16 +66,16 @@
       gap: 12px;
       margin-top: 14px;
     }
-    input, textarea, button, a.dl-btn {
+    input, select, textarea, button, a.dl-btn {
       background: #050f13;
       color: var(--text);
       border: 1px solid var(--accent);
       border-radius: 8px;
       padding: 10px 13px;
-      font-size: 14px;
+      font-size: 13px;
       text-decoration: none;
     }
-    textarea { width: 100%; min-height: 130px; resize: vertical; }
+    textarea { width: 100%; min-height: 115px; resize: vertical; }
     button {
       background: var(--accent);
       color: #04140e;
@@ -117,30 +120,33 @@
     }
     .options-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
       margin-bottom: 16px;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 920px) {
+      .options-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 540px) {
       .options-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .option-card {
       background: var(--panel);
       border: 1px solid #1b5247;
       border-radius: 10px;
-      padding: 14px;
+      padding: 12px;
       text-align: left;
       color: var(--text);
       cursor: pointer;
     }
     .option-card .opt-num {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .option-card .opt-title {
-      font-size: 16px;
+      font-size: 14px;
       font-weight: bold;
       color: var(--cyan);
     }
@@ -156,6 +162,27 @@
       padding: 14px;
       margin-top: 12px;
     }
+    .class-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px 0;
+    }
+    .c-pill {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #1e564b;
+      background: var(--panel-2);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .c-pill.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: #0c272f;
+    }
     pre {
       background: #040b0e;
       border: 1px solid #163d39;
@@ -164,6 +191,44 @@
       overflow-x: auto;
       color: #b8ffdd;
       font-size: 12px;
+    }
+    .rank-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rank-row {
+      background: var(--panel-2);
+      border: 1px solid #163d39;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rank-row.me {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(57, 255, 158, 0.3);
+    }
+    .pos { font-weight: bold; min-width: 34px; color: var(--cyan); }
+    .pos-1 { color: var(--gold); }
+    .pos-2 { color: var(--silver); }
+    .pos-3 { color: var(--bronze); }
+    .cmd-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .cmd-card {
+      background: #061318;
+      border: 1px solid #18443e;
+      border-radius: 8px;
+      padding: 12px;
     }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .err { color: #ff6b6b; font-weight: bold; margin-top: 10px; }
@@ -174,7 +239,7 @@
 </head>
 <body>
   <div class="container">
-    <!-- 1. TÍTULO + LOGO -->
+    <!-- ENCABEZADO: LOGO + TÍTULO LINUX CUENCA -->
     <header class="brand-header">
       <img src="./logo.jpg" alt="Logo Linux Cuenca" class="brand-logo" />
       <div>
@@ -183,10 +248,10 @@
       </div>
     </header>
 
-    <!-- 2. CREDENCIALES (SIN SUGERENCIAS NI LISTA DE PARTICIPANTES) -->
+    <!-- INGRESO POR CREDENCIALES -->
     <section id="loginSection" class="card">
       <h2>Ingreso de integrante</h2>
-      <p class="muted">Ingresa tus credenciales para acceder a tu espacio.</p>
+      <p class="muted">Ingresa tu código y tu nombre para acceder a la plataforma.</p>
       <div class="form-grid">
         <input id="credCode" type="text" placeholder="Código" autocomplete="off" />
         <input id="credName" type="text" placeholder="Nombre" autocomplete="off" />
@@ -197,7 +262,7 @@
       <p id="loginMsg" class="err"></p>
     </section>
 
-    <!-- 3. ESPACIO DEL INTEGRANTE -->
+    <!-- ESPACIO DEL INTEGRANTE -->
     <main id="memberSpace" class="hidden">
       <section class="profile-highlight">
         <div>
@@ -211,95 +276,176 @@
         </div>
       </section>
 
-      <!-- 4 OPCIONES IDENTIFICADAS -->
-      <nav class="options-grid" aria-label="Opciones principales">
+      <!-- 6 OPCIONES PRINCIPALES -->
+      <nav class="options-grid" aria-label="Secciones de Linux Cuenca">
         <button class="option-card active" data-option="modulo">
-          <span class="opt-num">OPCIÓN 01</span>
+          <span class="opt-num">SECCIÓN 01</span>
           <span class="opt-title">Módulo</span>
         </button>
+        <button class="option-card" data-option="actividades">
+          <span class="opt-num">SECCIÓN 02</span>
+          <span class="opt-title">Actividades</span>
+        </button>
         <button class="option-card" data-option="ranking">
-          <span class="opt-num">OPCIÓN 02</span>
+          <span class="opt-num">SECCIÓN 03</span>
           <span class="opt-title">Ranking</span>
         </button>
         <button class="option-card" data-option="notas">
-          <span class="opt-num">OPCIÓN 03</span>
+          <span class="opt-num">SECCIÓN 04</span>
           <span class="opt-title">Notas</span>
         </button>
         <button class="option-card" data-option="comandos">
-          <span class="opt-num">OPCIÓN 04</span>
+          <span class="opt-num">SECCIÓN 05</span>
           <span class="opt-title">Comandos</span>
+        </button>
+        <button class="option-card" data-option="reto">
+          <span class="opt-num">SECCIÓN 06</span>
+          <span class="opt-title">Reto</span>
         </button>
       </nav>
 
-      <!-- SECCIÓN MÓDULO + DESCARGA DE PDF -->
+      <!-- 1. MÓDULO (EXCLUSIVO APRENDIZAJE: 4 CLASES + PDF DE LA CLASE ACTUAL) -->
       <section id="sec-modulo" class="card">
-        <h2>Módulo</h2>
-        <p class="muted">Actividades del módulo y material descargable en PDF.</p>
+        <h2>Módulo — Aprendizaje</h2>
+        <p class="muted">Selecciona el módulo y la clase (4 clases por módulo) para leer su teoría y descargar el PDF de la clase actual.</p>
 
-        <div class="sub-box">
-          <h3>Material del módulo en PDF</h3>
-          <p class="muted" style="margin-bottom: 10px;">Sube tus archivos PDF a la carpeta <code>./recursos/</code> de tu repositorio para habilitar la descarga directa.</p>
-          <div class="row">
-            <a class="dl-btn" href="./recursos/modulo-1-guia.pdf" download>Descargar PDF — Guía Módulo 1</a>
-            <a class="dl-btn" href="./recursos/modulo-1-ejercicios.pdf" download>Descargar PDF — Ejercicios</a>
-          </div>
+        <div class="row" style="margin-top: 12px;">
+          <label>Módulo:
+            <select id="modSelect">
+              <option value="1">Módulo 1 — Fundamentos y Terminal</option>
+              <option value="2">Módulo 2 — Archivos, Permisos y Procesos</option>
+            </select>
+          </label>
         </div>
 
+        <div id="modClassPills" class="class-pills"></div>
+
         <div class="sub-box">
-          <h3 id="qTitle">Actividad 1</h3>
-          <p id="qDesc"></p>
-          <div class="row">
-            <input id="qInput" type="text" placeholder="Escribe tu respuesta" />
-            <button id="qSubmit">Verificar</button>
-          </div>
-          <p id="qFeedback" class="muted" style="margin-top: 8px;"></p>
-          <div class="row" style="margin-top: 12px;">
-            <button id="prevBtn" class="secondary">Anterior</button>
-            <button id="nextBtn" class="secondary">Siguiente</button>
+          <h3 id="modClassTitle">Clase</h3>
+          <p id="modClassTheory"></p>
+          <pre id="modClassSnippet"></pre>
+          <div class="row" style="margin-top: 10px;">
+            <a id="modPdfLink" class="dl-btn" href="./recursos/m1-c1.pdf" download>Descargar PDF de la clase</a>
+            <span id="modPdfHint" class="muted"></span>
           </div>
         </div>
       </section>
 
-      <!-- SECCIÓN RANKING -->
+      <!-- 2. ACTIVIDADES (POR MÓDULO Y CLASE + PUNTOS POR DIFERENCIA DE TIEMPO) -->
+      <section id="sec-actividades" class="card hidden">
+        <h2>Actividades</h2>
+        <p class="muted">Responde las actividades de cada clase. Mientras más rápido completes el ejercicio, mayor bono de tiempo obtienes.</p>
+
+        <div class="row" style="margin-top: 12px;">
+          <label>Módulo:
+            <select id="actModSelect">
+              <option value="1">Módulo 1</option>
+              <option value="2">Módulo 2</option>
+            </select>
+          </label>
+        </div>
+        <div id="actClassPills" class="class-pills"></div>
+
+        <div class="sub-box">
+          <h3 id="actTitle">Actividad</h3>
+          <p id="actDesc"></p>
+          <p id="actTimerInfo" class="muted" style="margin-bottom: 10px;"></p>
+          <div class="row">
+            <input id="actInput" type="text" placeholder="Escribe tu respuesta" />
+            <button id="actCheckBtn">Enviar respuesta</button>
+          </div>
+          <p id="actFeedback" class="muted" style="margin-top: 8px;"></p>
+        </div>
+      </section>
+
+      <!-- 3. RANKING (TODOS LOS PARTICIPANTES PARA UBICAR TU LUGAR) -->
       <section id="sec-ranking" class="card hidden">
-        <h2>Ranking</h2>
-        <p class="muted">Tu puntaje y posición actual.</p>
-        <div id="rankingContent" class="sub-box"></div>
+        <div class="row" style="justify-content: space-between; margin-bottom: 6px;">
+          <div>
+            <h2>Ranking</h2>
+            <p class="muted" id="rankingPositionSummary">Posiciones del grupo</p>
+          </div>
+          <button id="refreshRankingBtn" class="secondary">Actualizar ranking</button>
+        </div>
+        <ul id="rankingList" class="rank-list"></ul>
       </section>
 
-      <!-- SECCIÓN NOTAS -->
+      <!-- 4. NOTAS (ARCHIVO PERSONALIZADO POR MÓDULO Y CLASE + APUNTES) -->
       <section id="sec-notas" class="card hidden">
         <h2>Notas</h2>
-        <p class="muted">Archivo asignado a tu código y bloc de apuntes personal.</p>
-        <div class="sub-box">
-          <h3 id="retoFileTitle">Archivo del reto</h3>
-          <pre id="retoFileBody"></pre>
-          <button id="downloadRetoBtn" class="secondary">Descargar archivo (.txt)</button>
+        <p class="muted">Descarga tu archivo personalizado según el módulo y la clase para resolver las actividades.</p>
+
+        <div class="row" style="margin-top: 12px;">
+          <label>Módulo:
+            <select id="notesModSelect">
+              <option value="1">Módulo 1</option>
+              <option value="2">Módulo 2</option>
+            </select>
+          </label>
         </div>
+        <div id="notesClassPills" class="class-pills"></div>
+
         <div class="sub-box">
-          <h3>Apuntes personales</h3>
-          <textarea id="personalNotes" placeholder="Escribe tus apuntes aquí..."></textarea>
-          <div class="row" style="margin-top: 8px;">
-            <button id="saveNotesBtn">Guardar notas</button>
+          <h3 id="notesFileTitle">Archivo personalizado</h3>
+          <pre id="notesFileContent"></pre>
+          <div class="row">
+            <button id="downloadClassNoteBtn" class="secondary">Descargar archivo de la clase</button>
+            <button id="copyClassNoteBtn" class="secondary">Copiar contenido</button>
           </div>
-          <p id="notesMsg" class="ok"></p>
+          <p id="notesFileMsg" class="ok"></p>
+        </div>
+
+        <div class="sub-box">
+          <h3>Apuntes personales de esta clase</h3>
+          <textarea id="classNotesArea" placeholder="Anota aquí tus observaciones de la clase..."></textarea>
+          <div class="row" style="margin-top: 8px;">
+            <button id="saveClassNotesBtn">Guardar apuntes</button>
+          </div>
+          <p id="classNotesSaved" class="ok"></p>
         </div>
       </section>
 
-      <!-- SECCIÓN COMANDOS -->
+      <!-- 5. COMANDOS (ORGANIZADO POR MÓDULO Y CLASE) -->
       <section id="sec-comandos" class="card hidden">
         <h2>Comandos</h2>
-        <p class="muted">Comandos básicos y descarga de referencia en PDF.</p>
-        <div class="sub-box" style="margin-bottom: 12px;">
-          <a class="dl-btn" href="./recursos/comandos-basicos.pdf" download>Descargar PDF — Comandos Básicos</a>
+        <p class="muted">Comandos organizados por módulo y clase.</p>
+
+        <div class="row" style="margin-top: 12px;">
+          <label>Módulo:
+            <select id="cmdModSelect">
+              <option value="1">Módulo 1</option>
+              <option value="2">Módulo 2</option>
+            </select>
+          </label>
         </div>
+        <div id="cmdClassPills" class="class-pills"></div>
+
+        <div id="cmdCardsContainer" class="cmd-list"></div>
+      </section>
+
+      <!-- 6. RETO (CIERRE DE MÓDULO + MAYOR PUNTUACIÓN POR DIFERENCIA DE TIEMPO) -->
+      <section id="sec-reto" class="card hidden">
+        <h2>Reto</h2>
+        <p class="muted">Ejercicios finales del módulo para marcar diferencia en el ranking según la rapidez y ventaja de tiempo en tu respuesta.</p>
+
+        <div class="row" style="margin-top: 12px;">
+          <label>Módulo:
+            <select id="retoModSelect">
+              <option value="1">Reto — Módulo 1</option>
+              <option value="2">Reto — Módulo 2</option>
+            </select>
+          </label>
+        </div>
+
         <div class="sub-box">
-          <pre>pwd          # muestra tu directorio actual
-ls -la       # lista archivos (incluye ocultos)
-cd carpeta   # entra a una carpeta | cd .. sube un nivel
-cat archivo  # muestra el contenido completo de un archivo
-tail -n 5 f  # muestra las últimas 5 líneas de un archivo
-grep -i x f  # busca texto dentro de un archivo</pre>
+          <h3 id="retoTitle">Ejercicio de Reto</h3>
+          <p id="retoDesc"></p>
+          <p id="retoTimerInfo" class="muted" style="margin-bottom: 10px;"></p>
+          <div class="row">
+            <input id="retoInput" type="text" placeholder="Ingresa la respuesta del reto" />
+            <button id="retoCheckBtn">Entregar reto</button>
+          </div>
+          <p id="retoFeedback" class="muted" style="margin-top: 8px;"></p>
         </div>
       </section>
     </main>
@@ -307,62 +453,290 @@ grep -i x f  # busca texto dentro de un archivo</pre>
 
   <script>
     const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzeh1ZUJfgt4BJ_-yHdccUypoZduVpoK0JgK5lmD6uYsM87SGlcrjFJuzcPT0atyUTf/exec";
-    const STORAGE_KEY = "linux_cuenca_session_v1";
+    const STORAGE_KEY = "linux_cuenca_v4_store";
 
-    const MESSAGES = [
-      "El pingüino ya despertó en Cuenca",
-      "La terminal es tu mejor aliada",
-      "Aprender Linux paso a paso sí funciona",
-      "Menos clics y más curiosidad",
-      "Root de mente abierta en Linux Cuenca"
+    const BASE_MEMBERS = [
+      { code: "LC-001", name: "Seth Caicedo", points: 0, done: {}, timings: {}, notes: {} },
+      { code: "LC-002", name: "Victor Mendoza", points: 0, done: {}, timings: {}, notes: {} },
+      { code: "LC-003", name: "Elias Cobos", points: 0, done: {}, timings: {}, notes: {} },
+      { code: "LC-004", name: "Paulo Pando", points: 0, done: {}, timings: {}, notes: {} },
+      { code: "LC-005", name: "Samuel Patiño", points: 0, done: {}, timings: {}, notes: {} }
+    ];
+
+    const CURRICULUM = {
+      1: {
+        name: "Módulo 1",
+        classes: {
+          1: {
+            title: "Clase 1: Linux, el shell y rutas",
+            theory: "Conoce qué es el shell y cómo ubicarte o moverte entre carpetas usando rutas.",
+            snippet: "pwd\nls -la\ncd ..",
+            pdf: "./recursos/mod1-clase1.pdf",
+            commands: [
+              { cmd: "pwd", desc: "Muestra el directorio actual.", ex: "pwd" },
+              { cmd: "ls -la", desc: "Lista archivos y carpetas (incluye ocultos).", ex: "ls -la" },
+              { cmd: "cd", desc: "Cambia de directorio.", ex: "cd .." }
+            ],
+            activity: {
+              basePts: 20,
+              maxTimeBonus: 15,
+              prompt: "Escribe el comando que imprime la ruta del directorio actual.",
+              hint: "Tres letras en minúsculas (ver Comandos · Clase 1).",
+              validate: (v) => v.trim().toLowerCase() === "pwd"
+            }
+          },
+          2: {
+            title: "Clase 2: Leer y explorar archivos de texto",
+            theory: "Aprende a revisar archivos completos o inspeccionar sus primeras y últimas líneas.",
+            snippet: "cat archivo.txt\nhead -n 5 archivo.txt\ntail -n 3 archivo.txt",
+            pdf: "./recursos/mod1-clase2.pdf",
+            commands: [
+              { cmd: "cat", desc: "Muestra el contenido completo de un archivo.", ex: "cat notas.txt" },
+              { cmd: "tail -n N", desc: "Muestra las últimas N líneas de un archivo.", ex: "tail -n 3 notas.txt" },
+              { cmd: "head -n N", desc: "Muestra las primeras N líneas.", ex: "head -n 3 notas.txt" }
+            ],
+            activity: {
+              basePts: 20,
+              maxTimeBonus: 15,
+              prompt: "¿Qué comando muestra las últimas líneas de un archivo?",
+              hint: "Empieza con tail.",
+              validate: (v) => v.trim().toLowerCase().startsWith("tail")
+            }
+          },
+          3: {
+            title: "Clase 3: Buscar información y gestionar archivos",
+            theory: "Filtra líneas dentro de un archivo de notas y organiza carpetas o copias.",
+            snippet: "grep -i \"CLAVE\" archivo.txt\nmkdir carpeta\ncp a.txt b.txt",
+            pdf: "./recursos/mod1-clase3.pdf",
+            commands: [
+              { cmd: "grep -i", desc: "Busca texto dentro de un archivo.", ex: "grep -i \"CLAVE\" archivo.txt" },
+              { cmd: "mkdir", desc: "Crea una carpeta nueva.", ex: "mkdir practicas" },
+              { cmd: "cp", desc: "Copia archivos o carpetas.", ex: "cp orig.txt copia.txt" }
+            ],
+            activity: {
+              basePts: 20,
+              maxTimeBonus: 15,
+              prompt: "Revisa tu archivo personalizado de Módulo 1 · Clase 3 en Notas y escribe el valor de CLAVE_CLASE.",
+              hint: "Busca CLAVE_CLASE en tu archivo de Notas (Módulo 1 · Clase 3).",
+              validate: (v, ctx) => v.trim().toUpperCase() === ctx.noteData.clave.toUpperCase()
+            }
+          },
+          4: {
+            title: "Clase 4: Ayuda en terminal y cierre de clase",
+            theory: "Consulta opciones de comandos y lee el mensaje final de tu archivo de notas de la clase 4.",
+            snippet: "comando --help\necho \"Linux Cuenca\"\nclear",
+            pdf: "./recursos/mod1-clase4.pdf",
+            commands: [
+              { cmd: "--help", desc: "Muestra ayuda rápida de un comando.", ex: "tail --help" },
+              { cmd: "echo", desc: "Imprime texto en pantalla.", ex: "echo \"Hola Linux Cuenca\"" },
+              { cmd: "clear", desc: "Limpia la pantalla de la terminal.", ex: "clear" }
+            ],
+            activity: {
+              basePts: 20,
+              maxTimeBonus: 15,
+              prompt: "Revisa tu archivo de Notas (Módulo 1 · Clase 4) y escribe el texto de MENSAJE_CLASE.",
+              hint: "Copia el texto que aparece después de MENSAJE_CLASE:.",
+              validate: (v, ctx) => v.trim().toLowerCase() === ctx.noteData.msg.toLowerCase()
+            }
+          }
+        },
+        challenge: {
+          basePts: 40,
+          maxTimeBonus: 30,
+          title: "Reto Final — Módulo 1",
+          desc: "Abre tu archivo de Notas del Módulo 1 · Clase 4 y escribe exactamente el código FINAL_RETO_M1 para marcar diferencia en el ranking.",
+          hint: "Busca FINAL_RETO_M1: en tu archivo de Notas del Módulo 1 · Clase 4.",
+          validate: (v, ctx) => v.trim().toUpperCase() === ctx.retoCode.toUpperCase()
+        }
+      },
+      2: {
+        name: "Módulo 2",
+        classes: {
+          1: {
+            title: "Clase 1: Permisos de archivos",
+            theory: "Comprende lectura (r), escritura (w) y ejecución (x) en Linux.",
+            snippet: "ls -l\nchmod +x script.sh",
+            pdf: "./recursos/mod2-clase1.pdf",
+            commands: [
+              { cmd: "ls -l", desc: "Muestra permisos detallados.", ex: "ls -l" },
+              { cmd: "chmod +x", desc: "Otorga permiso de ejecución.", ex: "chmod +x script.sh" }
+            ],
+            activity: {
+              basePts: 20,
+              maxTimeBonus: 15,
+              prompt: "¿Qué comando se usa para cambiar permisos de archivos en Linux?",
+              hint: "Empieza con chmod.",
+              validate: (v) => v.trim().toLowerCase().startsWith("chmod")
+            }
+          },
+          2: {
+            title: "Clase 2: Usuarios y privilegios",
+            theory: "Conoce tu usuario actual y cómo ejecutar órdenes con privilegios administrativos.",
+            snippet: "whoami\nsudo apt update",
+            pdf: "./recursos/mod2-clase2.pdf",
+            commands: [
+              { cmd: "whoami", desc: "Muestra el usuario activo.", ex: "whoami" },
+              { cmd: "sudo", desc: "Ejecuta un comando como superusuario.", ex: "sudo ls /root" }
+            ],
+            activity: {
+              basePts: 20,
+              maxTimeBonus: 15,
+              prompt: "¿Qué comando muestra el nombre del usuario actual?",
+              hint: "Es una pregunta en inglés pegada: whoami.",
+              validate: (v) => v.trim().toLowerCase() === "whoami"
+            }
+          },
+          3: {
+            title: "Clase 3: Procesos en ejecución",
+            theory: "Observa los procesos activos en el sistema.",
+            snippet: "ps aux",
+            pdf: "./recursos/mod2-clase3.pdf",
+            commands: [
+              { cmd: "ps aux", desc: "Lista los procesos en ejecución.", ex: "ps aux" }
+            ],
+            activity: {
+              basePts: 20,
+              maxTimeBonus: 15,
+              prompt: "Escribe el comando base para listar procesos activos.",
+              hint: "Dos letras: ps.",
+              validate: (v) => v.trim().toLowerCase().startsWith("ps")
+            }
+          },
+          4: {
+            title: "Clase 4: Espacio en disco y memoria",
+            theory: "Revisa el espacio disponible en el sistema de archivos.",
+            snippet: "df -h",
+            pdf: "./recursos/mod2-clase4.pdf",
+            commands: [
+              { cmd: "df -h", desc: "Muestra espacio libre en disco legible.", ex: "df -h" }
+            ],
+            activity: {
+              basePts: 20,
+              maxTimeBonus: 15,
+              prompt: "Revisa tu archivo de Notas (Módulo 2 · Clase 4) e ingresa MENSAJE_CLASE.",
+              hint: "Mira MENSAJE_CLASE: en Notas · Módulo 2 · Clase 4.",
+              validate: (v, ctx) => v.trim().toLowerCase() === ctx.noteData.msg.toLowerCase()
+            }
+          }
+        },
+        challenge: {
+          basePts: 40,
+          maxTimeBonus: 30,
+          title: "Reto Final — Módulo 2",
+          desc: "Ingresa el valor de FINAL_RETO_M2 desde tu archivo de Notas del Módulo 2 · Clase 4.",
+          hint: "Busca FINAL_RETO_M2: en Notas · Módulo 2 · Clase 4.",
+          validate: (v, ctx) => v.trim().toUpperCase() === ctx.retoCode.toUpperCase()
+        }
+      }
+    };
+
+    const PHRASES = [
+      "Pingüino activo en Cuenca",
+      "Un paso más en la terminal",
+      "Código limpio y mente abierta",
+      "Practica constante en Linux Cuenca"
     ];
 
     let currentUser = null;
-    let challengeData = null;
-    let qIdx = 0;
+    let activeMod = 1;
+    let activeClass = 1;
+    let notesMod = 1;
+    let notesClass = 1;
+    let cmdMod = 1;
+    let cmdClass = 1;
+    let actMod = 1;
+    let actClass = 1;
+    let retoMod = 1;
 
-    function hashCode(str) {
+    function hashStr(s) {
       let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
         h = Math.imul(h, 16777619);
       }
       return h >>> 0;
     }
 
-    function makeChallenge(code) {
-      const seed = hashCode(code);
+    function buildClassNote(code, modNum, clsNum) {
+      const seed = hashStr(`${code}-M${modNum}-C${clsNum}`);
       const clave = `LC-${100 + (seed % 900)}`;
-      const lastMsg = MESSAGES[seed % MESSAGES.length];
-      const fileName = `notas_${code.replace(/[^A-Z0-9_-]/g, "_")}.txt`;
-      const content = [
-        "# ARCHIVO DE NOTAS - LINUX CUENCA",
+      const msg = PHRASES[seed % PHRASES.length];
+      const retoCode = `RETO-${1000 + (hashStr(`${code}-M${modNum}`) % 9000)}`;
+      const fileName = `notas_${code.replace(/[^A-Z0-9_-]/g, "_")}_M${modNum}C${clsNum}.txt`;
+      const lines = [
+        "# ARCHIVO PERSONALIZADO - LINUX CUENCA",
         `CODIGO: ${code}`,
-        `CLAVE_MOD1: ${clave}`,
-        `ULTIMO_MENSAJE: ${lastMsg}`
-      ].join("\n");
-      return { fileName, content, clave, lastMsg };
+        `MODULO: ${modNum}`,
+        `CLASE: ${clsNum}`,
+        `CLAVE_CLASE: ${clave}`,
+        `MENSAJE_CLASE: ${msg}`
+      ];
+      if (clsNum === 4) {
+        lines.push(`FINAL_RETO_M${modNum}: ${retoCode}`);
+      }
+      return { fileName, content: lines.join("\n"), clave, msg, retoCode };
     }
 
-    function calcRank(pts) {
+    function getRank(pts) {
+      if (pts >= 200) return "Root de Cuenca";
       if (pts >= 100) return "Shell Explorer";
       if (pts >= 50) return "Aprendiz de Terminal";
       return "Init / Novato";
     }
 
+    function initDefaultStore() {
+      const map = {};
+      BASE_MEMBERS.forEach((m) => {
+        map[m.code] = { ...m };
+      });
+      return map;
+    }
+
     function loadStore() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const def = initDefaultStore();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
+          return def;
+        }
+        return JSON.parse(raw);
       } catch {
-        return {};
+        return initDefaultStore();
       }
     }
 
     function saveStore(store) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      if (currentUser && store[currentUser.code]) {
+        currentUser = store[currentUser.code];
+      }
     }
 
-    async function pushToSheets(user) {
+    async function fetchAllMembersFromSheet() {
+      if (!SHEETS_WEBAPP_URL) return;
+      try {
+        const res = await fetch(SHEETS_WEBAPP_URL);
+        const data = await res.json();
+        if (!data.ok || !Array.isArray(data.members)) return;
+        const store = loadStore();
+        data.members.forEach((row) => {
+          const code = String(row.id || row.codigo || "").trim().toUpperCase();
+          if (!code) return;
+          const prev = store[code] || { code, name: code, points: 0, done: {}, timings: {}, notes: {} };
+          store[code] = {
+            ...prev,
+            code,
+            name: row.nombre || row.name || prev.name,
+            points: Math.max(Number(prev.points || 0), Number(row.puntos || 0))
+          };
+        });
+        saveStore(store);
+        if (currentUser) renderHighlight();
+      } catch {}
+    }
+
+    async function syncScoreToSheet(user) {
       if (!SHEETS_WEBAPP_URL) return;
       try {
         await fetch(SHEETS_WEBAPP_URL, {
@@ -373,7 +747,7 @@ grep -i x f  # busca texto dentro de un archivo</pre>
             id: user.code,
             name: user.name,
             puntos: user.points,
-            rango: calcRank(user.points),
+            rango: getRank(user.points),
             completadas: Object.keys(user.done || {}).join(","),
             ultima_conexion: new Date().toISOString()
           })
@@ -381,174 +755,334 @@ grep -i x f  # busca texto dentro de un archivo</pre>
       } catch {}
     }
 
-    function getQuestions() {
-      return [
-        {
-          key: "q1",
-          title: "Actividad 1 (+25 pts): Último mensaje",
-          desc: "Revisa tu archivo en la sección Notas y escribe el valor de ULTIMO_MENSAJE.",
-          check: (v) => v.trim().toLowerCase() === challengeData.lastMsg.toLowerCase(),
-          hint: "Busca ULTIMO_MENSAJE en tu archivo de Notas."
-        },
-        {
-          key: "q2",
-          title: "Actividad 2 (+25 pts): Últimas líneas",
-          desc: "¿Qué comando muestra las últimas líneas de un archivo en la terminal?",
-          check: (v) => v.trim().toLowerCase().startsWith("tail"),
-          hint: "Revisa la sección Comandos."
-        },
-        {
-          key: "q3",
-          title: "Actividad 3 (+25 pts): Clave del archivo",
-          desc: "Escribe el código que aparece después de CLAVE_MOD1: en tu archivo.",
-          check: (v) => v.trim().toUpperCase() === challengeData.clave.toUpperCase(),
-          hint: "Copia el código junto a CLAVE_MOD1:."
-        },
-        {
-          key: "q4",
-          title: "Actividad 4 (+25 pts): Directorio actual",
-          desc: "¿Qué comando muestra la ruta del directorio actual?",
-          check: (v) => v.trim().toLowerCase() === "pwd",
-          hint: "Es un comando de tres letras en la sección Comandos."
-        }
-      ];
+    function computeTimeBonus(taskKey, maxBonus) {
+      if (!currentUser.timings) currentUser.timings = {};
+      const now = Date.now();
+      if (!currentUser.timings[taskKey]) {
+        currentUser.timings[taskKey] = now;
+      }
+      const elapsedSec = Math.max(0, (now - currentUser.timings[taskKey]) / 1000);
+      // Ventaja de tiempo: respuesta rápida (<= 15s) obtiene bono máximo; decae progresivamente hasta 120s
+      if (elapsedSec <= 15) return maxBonus;
+      if (elapsedSec >= 120) return 2;
+      const ratio = 1 - (elapsedSec - 15) / (120 - 15);
+      return Math.max(2, Math.round(ratio * maxBonus));
     }
 
     function renderHighlight() {
       document.getElementById("activeName").textContent = currentUser.name;
-      document.getElementById("activeRank").textContent = `Rango: ${calcRank(currentUser.points)}`;
+      document.getElementById("activeRank").textContent = `Rango: ${getRank(currentUser.points)}`;
       document.getElementById("activePoints").textContent = `${currentUser.points} pts`;
     }
 
+    function renderClassPills(containerId, selectedCls, onSelect) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = [1, 2, 3, 4].map((c) => {
+        const cls = c === selectedCls ? "c-pill active" : "c-pill";
+        return `<button type="button" class="${cls}" data-c="${c}">Clase ${c}</button>`;
+      }).join("");
+      el.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => onSelect(Number(btn.dataset.c)));
+      });
+    }
+
     function renderModulo() {
-      const qs = getQuestions();
-      const item = qs[qIdx];
-      const already = !!(currentUser.done && currentUser.done[item.key]);
-      document.getElementById("qTitle").textContent = `${item.title} (${qIdx + 1}/${qs.length})`;
-      document.getElementById("qDesc").textContent = item.desc;
-      document.getElementById("qInput").value = "";
-      document.getElementById("qFeedback").textContent = already ? "Actividad completada." : item.hint;
+      renderClassPills("modClassPills", activeClass, (c) => {
+        activeClass = c;
+        renderModulo();
+      });
+      const clsObj = CURRICULUM[activeMod].classes[activeClass];
+      document.getElementById("modClassTitle").textContent = `${CURRICULUM[activeMod].name} · ${clsObj.title}`;
+      document.getElementById("modClassTheory").textContent = clsObj.theory;
+      document.getElementById("modClassSnippet").textContent = clsObj.snippet;
+      const pdfLink = document.getElementById("modPdfLink");
+      pdfLink.href = clsObj.pdf;
+      pdfLink.setAttribute("download", "");
+      pdfLink.textContent = `Descargar PDF — Clase ${activeClass}`;
+      document.getElementById("modPdfHint").textContent = `Archivo: ${clsObj.pdf}`;
+    }
+
+    function renderActividades() {
+      renderClassPills("actClassPills", actClass, (c) => {
+        actClass = c;
+        renderActividades();
+      });
+      const taskKey = `act_m${actMod}_c${actClass}`;
+      if (!currentUser.timings[taskKey]) {
+        currentUser.timings[taskKey] = Date.now();
+        const st = loadStore();
+        st[currentUser.code] = currentUser;
+        saveStore(st);
+      }
+      const act = CURRICULUM[actMod].classes[actClass].activity;
+      const already = !!(currentUser.done && currentUser.done[taskKey]);
+      document.getElementById("actTitle").textContent = `Actividad · Módulo ${actMod} · Clase ${actClass} (${act.basePts} pts base + hasta ${act.maxTimeBonus} pts por rapidez)`;
+      document.getElementById("actDesc").textContent = act.prompt;
+      document.getElementById("actTimerInfo").textContent = already
+        ? "Actividad ya completada."
+        : "Cronómetro activo: responde rápido para sumar mayor bono por diferencia de tiempo.";
+      document.getElementById("actInput").value = "";
+      document.getElementById("actFeedback").textContent = already ? "Ya sumaste puntos en esta actividad." : act.hint;
     }
 
     function renderRanking() {
       const store = loadStore();
-      const list = Object.values(store).sort((a, b) => b.points - a.points);
-      const pos = Math.max(1, list.findIndex((u) => u.code === currentUser.code) + 1);
-      document.getElementById("rankingContent").innerHTML = `
-        <p><strong>${currentUser.name}</strong> (${currentUser.code})</p>
-        <p>Posición actual: <strong>#${pos}</strong> · Puntaje: <strong>${currentUser.points} pts</strong> · Rango: <strong>${calcRank(currentUser.points)}</strong></p>
-      `;
+      const sorted = Object.values(store).sort((a, b) => b.points - a.points || a.code.localeCompare(b.code));
+      const myPos = sorted.findIndex((u) => u.code === currentUser.code) + 1;
+      document.getElementById("rankingPositionSummary").textContent =
+        `Estás en el puesto #${myPos} de ${sorted.length} participantes con ${currentUser.points} pts.`;
+
+      const medals = { 1: "pos-1", 2: "pos-2", 3: "pos-3" };
+      document.getElementById("rankingList").innerHTML = sorted.map((u, idx) => {
+        const pos = idx + 1;
+        const isMe = u.code === currentUser.code;
+        return `
+          <li class="rank-row ${isMe ? "me" : ""}">
+            <div class="row" style="gap: 12px;">
+              <span class="pos ${medals[pos] || ""}">#${pos}</span>
+              <div>
+                <strong>${u.name}</strong> ${isMe ? "<span style='color:var(--accent);'>(Tú)</span>" : ""}
+                <div class="muted">${u.code} · ${getRank(u.points)}</div>
+              </div>
+            </div>
+            <strong style="color: var(--cyan);">${u.points} pts</strong>
+          </li>
+        `;
+      }).join("");
     }
 
     function renderNotas() {
-      document.getElementById("retoFileTitle").textContent = `Archivo: ${challengeData.fileName}`;
-      document.getElementById("retoFileBody").textContent = challengeData.content;
-      document.getElementById("personalNotes").value = currentUser.notes || "";
-      document.getElementById("notesMsg").textContent = "";
+      renderClassPills("notesClassPills", notesClass, (c) => {
+        notesClass = c;
+        renderNotas();
+      });
+      const note = buildClassNote(currentUser.code, notesMod, notesClass);
+      document.getElementById("notesFileTitle").textContent = `Archivo personalizado: ${note.fileName}`;
+      document.getElementById("notesFileContent").textContent = note.content;
+      document.getElementById("notesFileMsg").textContent = "";
+      const noteKey = `m${notesMod}_c${notesClass}`;
+      document.getElementById("classNotesArea").value = (currentUser.notes && currentUser.notes[noteKey]) || "";
+      document.getElementById("classNotesSaved").textContent = "";
     }
 
-    function selectOption(opt) {
+    function renderComandos() {
+      renderClassPills("cmdClassPills", cmdClass, (c) => {
+        cmdClass = c;
+        renderComandos();
+      });
+      const list = CURRICULUM[cmdMod].classes[cmdClass].commands;
+      document.getElementById("cmdCardsContainer").innerHTML = list.map((item, i) => `
+        <div class="cmd-card">
+          <strong style="color: var(--cyan);">${item.cmd}</strong>
+          <p class="muted" style="color: var(--text); margin: 6px 0;">${item.desc}</p>
+          <pre style="margin: 6px 0 8px 0;">${item.ex}</pre>
+          <button type="button" class="secondary" style="padding: 6px 10px; font-size: 12px;" onclick="copyCmd(${cmdMod}, ${cmdClass}, ${i}, this)">Copiar</button>
+        </div>
+      `).join("");
+    }
+
+    function copyCmd(m, c, idx, btn) {
+      const text = CURRICULUM[m].classes[c].commands[idx].ex;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      const old = btn.textContent;
+      btn.textContent = "Copiado";
+      setTimeout(() => { btn.textContent = old; }, 1100);
+    }
+
+    function renderReto() {
+      const taskKey = `reto_m${retoMod}`;
+      if (!currentUser.timings[taskKey]) {
+        currentUser.timings[taskKey] = Date.now();
+        const st = loadStore();
+        st[currentUser.code] = currentUser;
+        saveStore(st);
+      }
+      const reto = CURRICULUM[retoMod].challenge;
+      const already = !!(currentUser.done && currentUser.done[taskKey]);
+      document.getElementById("retoTitle").textContent = `${reto.title} (${reto.basePts} pts base + hasta ${reto.maxTimeBonus} pts por rapidez)`;
+      document.getElementById("retoDesc").textContent = reto.desc;
+      document.getElementById("retoTimerInfo").textContent = already
+        ? "Reto ya completado."
+        : "Tiempo de respuesta activo: gana mayor bonificación respondiendo antes que los demás.";
+      document.getElementById("retoInput").value = "";
+      document.getElementById("retoFeedback").textContent = already ? "Ya completaste este reto." : reto.hint;
+    }
+
+    function switchSection(name) {
       document.querySelectorAll(".option-card").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.option === opt);
+        btn.classList.toggle("active", btn.dataset.option === name);
       });
-      ["modulo", "ranking", "notas", "comandos"].forEach((name) => {
-        document.getElementById("sec-" + name).classList.toggle("hidden", name !== opt);
+      ["modulo", "actividades", "ranking", "notas", "comandos", "reto"].forEach((sec) => {
+        document.getElementById("sec-" + sec).classList.toggle("hidden", sec !== name);
       });
-      if (opt === "modulo") renderModulo();
-      if (opt === "ranking") renderRanking();
-      if (opt === "notas") renderNotas();
+      if (name === "modulo") renderModulo();
+      if (name === "actividades") renderActividades();
+      if (name === "ranking") {
+        fetchAllMembersFromSheet().then(renderRanking);
+        renderRanking();
+      }
+      if (name === "notas") renderNotas();
+      if (name === "comandos") renderComandos();
+      if (name === "reto") renderReto();
     }
 
     document.querySelectorAll(".option-card").forEach((btn) => {
-      btn.addEventListener("click", () => selectOption(btn.dataset.option));
+      btn.addEventListener("click", () => switchSection(btn.dataset.option));
     });
 
-    document.getElementById("loginBtn").addEventListener("click", () => {
+    document.getElementById("modSelect").addEventListener("change", (e) => {
+      activeMod = Number(e.target.value);
+      activeClass = 1;
+      renderModulo();
+    });
+
+    document.getElementById("actModSelect").addEventListener("change", (e) => {
+      actMod = Number(e.target.value);
+      actClass = 1;
+      renderActividades();
+    });
+
+    document.getElementById("notesModSelect").addEventListener("change", (e) => {
+      notesMod = Number(e.target.value);
+      notesClass = 1;
+      renderNotas();
+    });
+
+    document.getElementById("cmdModSelect").addEventListener("change", (e) => {
+      cmdMod = Number(e.target.value);
+      cmdClass = 1;
+      renderComandos();
+    });
+
+    document.getElementById("retoModSelect").addEventListener("change", (e) => {
+      retoMod = Number(e.target.value);
+      renderReto();
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
       const code = document.getElementById("credCode").value.trim().toUpperCase();
       const name = document.getElementById("credName").value.trim();
       const msg = document.getElementById("loginMsg");
       if (!code || !name) {
-        msg.textContent = "Completa tu código y tu nombre.";
+        msg.textContent = "Completa código y nombre.";
         return;
       }
       msg.textContent = "";
       const store = loadStore();
       if (!store[code]) {
-        store[code] = { code, name, points: 0, done: {}, notes: "" };
+        store[code] = { code, name, points: 0, done: {}, timings: {}, notes: {} };
       } else {
         store[code].name = name;
       }
       saveStore(store);
       currentUser = store[code];
-      challengeData = makeChallenge(code);
-      qIdx = 0;
 
       document.getElementById("loginSection").classList.add("hidden");
       document.getElementById("memberSpace").classList.remove("hidden");
       renderHighlight();
-      selectOption("modulo");
-      pushToSheets(currentUser);
+      switchSection("modulo");
+      await fetchAllMembersFromSheet();
+      await syncScoreToSheet(currentUser);
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
       currentUser = null;
-      challengeData = null;
       document.getElementById("memberSpace").classList.add("hidden");
       document.getElementById("loginSection").classList.remove("hidden");
       document.getElementById("credCode").value = "";
       document.getElementById("credName").value = "";
     });
 
-    document.getElementById("qSubmit").addEventListener("click", () => {
-      const qs = getQuestions();
-      const item = qs[qIdx];
-      const val = document.getElementById("qInput").value;
-      const fb = document.getElementById("qFeedback");
-      if (!item.check(val)) {
-        fb.textContent = "Respuesta incorrecta. " + item.hint;
+    document.getElementById("actCheckBtn").addEventListener("click", async () => {
+      const taskKey = `act_m${actMod}_c${actClass}`;
+      const act = CURRICULUM[actMod].classes[actClass].activity;
+      const val = document.getElementById("actInput").value;
+      const fb = document.getElementById("actFeedback");
+      const noteData = buildClassNote(currentUser.code, actMod, actClass);
+
+      if (!act.validate(val, { noteData })) {
+        fb.textContent = "Respuesta incorrecta. " + act.hint;
         return;
       }
-      if (!currentUser.done[item.key]) {
-        currentUser.done[item.key] = true;
-        currentUser.points += 25;
-        const store = loadStore();
-        store[currentUser.code] = currentUser;
-        saveStore(store);
-        renderHighlight();
-        pushToSheets(currentUser);
-        fb.textContent = "¡Correcto! +25 puntos.";
-      } else {
-        fb.textContent = "Ya habías completado esta actividad.";
+      if (currentUser.done[taskKey]) {
+        fb.textContent = "Ya completaste esta actividad.";
+        return;
       }
-    });
+      const bonus = computeTimeBonus(taskKey, act.maxTimeBonus);
+      const earned = act.basePts + bonus;
+      currentUser.done[taskKey] = true;
+      currentUser.points += earned;
 
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      qIdx = Math.max(0, qIdx - 1);
-      renderModulo();
-    });
-
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      qIdx = Math.min(getQuestions().length - 1, qIdx + 1);
-      renderModulo();
-    });
-
-    document.getElementById("downloadRetoBtn").addEventListener("click", () => {
-      const blob = new Blob([challengeData.content], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = challengeData.fileName;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("saveNotesBtn").addEventListener("click", () => {
-      currentUser.notes = document.getElementById("personalNotes").value;
       const store = loadStore();
       store[currentUser.code] = currentUser;
       saveStore(store);
-      document.getElementById("notesMsg").textContent = "Notas guardadas.";
+      renderHighlight();
+      fb.textContent = `¡Correcto! +${act.basePts} pts base + ${bonus} pts por rapidez = +${earned} pts.`;
+      await syncScoreToSheet(currentUser);
     });
+
+    document.getElementById("retoCheckBtn").addEventListener("click", async () => {
+      const taskKey = `reto_m${retoMod}`;
+      const reto = CURRICULUM[retoMod].challenge;
+      const val = document.getElementById("retoInput").value;
+      const fb = document.getElementById("retoFeedback");
+      const noteData = buildClassNote(currentUser.code, retoMod, 4);
+
+      if (!reto.validate(val, { noteData })) {
+        fb.textContent = "Aún no coincide. " + reto.hint;
+        return;
+      }
+      if (currentUser.done[taskKey]) {
+        fb.textContent = "Ya completaste este reto.";
+        return;
+      }
+      const bonus = computeTimeBonus(taskKey, reto.maxTimeBonus);
+      const earned = reto.basePts + bonus;
+      currentUser.done[taskKey] = true;
+      currentUser.points += earned;
+
+      const store = loadStore();
+      store[currentUser.code] = currentUser;
+      saveStore(store);
+      renderHighlight();
+      fb.textContent = `¡Reto superado! +${reto.basePts} pts base + ${bonus} pts por rapidez = +${earned} pts.`;
+      await syncScoreToSheet(currentUser);
+    });
+
+    document.getElementById("refreshRankingBtn").addEventListener("click", async () => {
+      await fetchAllMembersFromSheet();
+      renderRanking();
+    });
+
+    document.getElementById("downloadClassNoteBtn").addEventListener("click", () => {
+      const note = buildClassNote(currentUser.code, notesMod, notesClass);
+      const blob = new Blob([note.content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = note.fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("notesFileMsg").textContent = `Descargado ${note.fileName}`;
+    });
+
+    document.getElementById("copyClassNoteBtn").addEventListener("click", () => {
+      const note = buildClassNote(currentUser.code, notesMod, notesClass);
+      navigator.clipboard?.writeText(note.content).catch(() => {});
+      document.getElementById("notesFileMsg").textContent = "Contenido copiado.";
+    });
+
+    document.getElementById("saveClassNotesBtn").addEventListener("click", () => {
+      const noteKey = `m${notesMod}_c${notesClass}`;
+      if (!currentUser.notes) currentUser.notes = {};
+      currentUser.notes[noteKey] = document.getElementById("classNotesArea").value;
+      const store = loadStore();
+      store[currentUser.code] = currentUser;
+      saveStore(store);
+      document.getElementById("classNotesSaved").textContent = "Apuntes guardados.";
+    });
+
+    loadStore();
   </script>
 </body>
 </html>
